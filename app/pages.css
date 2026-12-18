@@ -718,3 +718,21 @@ body:has(.canopy) .top .icon-btn kbd { color: inherit; box-shadow: inset 0 0 0 1
 /* Room between the grass and "How it works" */
 .dig-site { padding-top: clamp(56px, 7vw, 104px); }
 .dig-site .panel { top: 32px; }
+
+/* Phones: the deck becomes a row you swipe, every card readable, a slight tilt kept */
+@media (max-width: 640px) {
+  .deck { margin-inline: calc(-1 * clamp(20px, 4vw, 48px)); padding: 22px clamp(20px, 4vw, 48px) 26px; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: clamp(20px, 4vw, 48px); scrollbar-width: none; overscroll-behavior-x: contain; }
+  .deck::-webkit-scrollbar { display: none; }
+  .deck li { flex: none; margin-left: 0; scroll-snap-align: start; --r: calc(var(--i) * 0deg); transform: rotate(calc((var(--i) - 2.5) * 1.4deg)); }
+  .deck-card { width: 148px; height: 200px; }
+  .deck-card svg { width: 66px; height: 50px; }
+  .deck-name { font-size: 20px; }
+  .deck-line { font-size: 14px; }
+}
+/* Phones: a bigger footer man, his bubble kept on screen above his head */
+@media (max-width: 640px) {
+  .foot-mark { align-items: flex-end; }
+  .foot-word { font-size: 12.4vw; }
+  .foot-man { width: 84px; margin-left: 6px; }
+  .foot-hi { left: auto; right: -4px; top: -26%; }
+}
