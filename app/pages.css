@@ -40,9 +40,11 @@
 .hero-copy p { margin: 20px 0 28px; max-width: 30em; font-size: clamp(17px, 1.4vw, 20px); color: var(--muted); }
 
 /* Two changing words, marked with the pencil's yellow */
-.swap { position: relative; display: inline-block; vertical-align: bottom; height: 1.08em; overflow: hidden; white-space: nowrap; transition: width 520ms var(--spring); }
-.swap::after { content: ""; position: absolute; z-index: -1; left: -0.06em; right: -0.06em; bottom: 0.08em; height: 0.36em; border-radius: 0.1em; background: var(--pencil); transform-origin: 0 50%; animation: mark 3200ms cubic-bezier(0.6, 0, 0.2, 1) infinite; }
-.swap-word { display: inline-block; padding-inline: 0.02em; animation: word-in 560ms var(--spring) both; }
+.swap { position: relative; display: inline-grid; vertical-align: bottom; height: 1.08em; overflow: hidden; white-space: nowrap; }
+.swap > * { grid-area: 1 / 1; }
+.swap-ghost { visibility: hidden; padding-inline: 0.02em; }
+.swap-word { position: relative; justify-self: start; padding-inline: 0.02em; animation: word-in 560ms var(--spring) both; }
+.swap-word::after { content: ""; position: absolute; z-index: -1; left: -0.04em; right: -0.04em; bottom: 0.08em; height: 0.36em; border-radius: 0.1em; background: var(--pencil); transform-origin: 0 50%; animation: mark 3200ms cubic-bezier(0.6, 0, 0.2, 1) both; }
 @keyframes word-in { from { transform: translateY(0.9em); opacity: 0; filter: blur(4px); } }
 @keyframes mark { 0% { transform: scaleX(0); } 14%, 88% { transform: scaleX(1); } 100% { transform: scaleX(1); opacity: 0.4; } }
 .hero h1 { isolation: isolate; font-size: clamp(38px, 4vw, 62px); }
@@ -446,7 +448,7 @@ body:has(.canopy) .top :focus-visible { outline-color: #fff; }
 .pager-link:hover { background: rgb(255 255 255 / 0.11); transform: translateY(-2px); }
 .pager-next { text-align: right; }
 @media (max-width: 640px) { .pager { grid-template-columns: 1fr; } .pager-next { text-align: left; } }
-@media (prefers-reduced-motion: reduce) { .deck li, .swap-word, .swap::after { animation: none; } .swap::after { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .deck li, .swap-word, .swap-word::after { animation: none; } .swap-word::after { transform: none; } }
 
 /* What he writes in the air, and the eraser crumbs */
 .scrawl { position: absolute; z-index: 3; left: 0; bottom: 0; opacity: 0; font-size: clamp(30px, 3.6svh, 40px); font-weight: 600; font-style: italic; letter-spacing: 0.01em; line-height: 1; color: #39403c; white-space: nowrap; pointer-events: none; transition: opacity 260ms ease; }
@@ -643,7 +645,7 @@ body:has(.canopy) .top .icon-btn kbd { color: inherit; box-shadow: inset 0 0 0 1
 [data-theme="dark"] .deck-card { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 12px 26px -10px rgb(0 0 0 / 0.8); }
 [data-theme="dark"] .jump a { background: rgb(255 255 255 / 0.08); }
 [data-theme="dark"] .jump a:hover { background: rgb(255 255 255 / 0.14); }
-[data-theme="dark"] .swap::after { background: rgb(247 195 37 / 0.6); }
+[data-theme="dark"] .swap-word::after { background: rgb(247 195 37 / 0.6); }
 
 /* Milestones on the trail: the dot pops and a doodle draws itself as he passes */
 .trail-doodle { position: absolute; z-index: 1; left: 18px; bottom: 22px; width: 28px; height: 28px; overflow: visible; fill: none; color: #5b6560; }
@@ -788,7 +790,6 @@ body:has(.canopy) .top .icon-btn kbd { color: inherit; box-shadow: inset 0 0 0 1
   .plant .bloom { width: clamp(64px, 10svh, 90px); }
 }
 /* The headline keeps room for its longest words; the words sit at the bottom of that room, next to the paragraph */
-.hero h1 { display: flex; flex-direction: column; justify-content: flex-end; }
 .hero h1 { font-size: clamp(38px, min(4.4vw, 7svh), 72px); }
 @media (min-width: 641px) { .meadow { height: clamp(190px, 30svh, 320px); } }
 @media (max-width: 640px) and (max-height: 720px) { .deck-card { height: 150px; } .deck-card svg { display: none; } .meadow { height: 150px; } .hero-copy p { margin: 10px 0 16px; } }
