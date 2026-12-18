@@ -7,10 +7,10 @@ import { ZipLink } from "./Zip";
 
 // Small pencil doodles that grow out of the line at each milestone he passes.
 const DOODLES = [
-  "M0 -6L3 -15 6 -6 15 -6 8 0 11 9 3 4 -5 9 -2 0 -9 -6Z", // star
-  "M0 0C-8 0 -8 -12 0 -12S10 0 0 2 -14 -4 -12 -14 4 -26 12 -14", // spiral
-  "M-6 4C-6 -2 -12 -6 -12 -13A12 12 0 0 1 12 -13C12 -6 6 -2 6 4ZM-5 9H5M-3 13H3", // bulb
-  "M-12 2C-20 2 -20 -10 -11 -9-10 -18 4 -20 6 -11 14 -14 20 -4 12 2Z", // cloud
+  "M0 -11C1 -3 3 -1 11 0 3 1 1 3 0 11-1 3-3 1-11 0-3-1-1-3 0-11Z", // sparkle
+  "M-9 0L-3 7 10-8", // tick
+  "M0 9C-12 1-11-9-5-9-2-9 0-6 0-5 0-6 2-9 5-9 11-9 12 1 0 9Z", // heart
+  "M0 0C3 0 3-4 0-4S-5 0-2 4 7 4 7-2 1-10-6-6", // swirl
 ];
 
 /** A short stretch of the timeline for the homepage: older posts, the newest, what is next. */
@@ -29,7 +29,7 @@ export function Trail() {
                 <><span className="flag">Recent</span><Gardener pose="wave" className="trail-man" /></>
               ) : (
                 <>
-                  <svg className="trail-doodle" viewBox="-24 -30 48 48" aria-hidden="true"><path d={DOODLES[i % DOODLES.length]} pathLength={1} /></svg>
+                  <svg className="trail-doodle" viewBox="-14 -14 28 28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={DOODLES[i % DOODLES.length]} pathLength={1} /></svg>
                   <span className="trail-dot" />
                 </>
               )}

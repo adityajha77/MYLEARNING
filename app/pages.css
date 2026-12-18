@@ -545,7 +545,7 @@ body:has(.canopy) .top :focus-visible { outline-color: #fff; }
 /* The graphite line replaces the dots between posted lessons */
 .trail li:not([data-next]):not([data-newest]) .trail-top::after { display: none; }
 @media (max-width: 1080px) { .trail-line { top: 137px; } }
-@media (max-width: 640px) { .trail-line { display: none; } .trail li:not([data-next]):not([data-newest]) .trail-top::after { display: block; } }
+@media (max-width: 640px) { .trail-line { display: none; } }
 
 /* Footer: the name, big, and him saying hi from the end of it */
 .foot-mark { position: relative; display: flex; align-items: flex-end; margin-bottom: 36px; }
@@ -646,7 +646,7 @@ body:has(.canopy) .top .icon-btn kbd { color: inherit; box-shadow: inset 0 0 0 1
 [data-theme="dark"] .swap::after { background: rgb(247 195 37 / 0.6); }
 
 /* Milestones on the trail: the dot pops and a doodle draws itself as he passes */
-.trail-doodle { position: absolute; z-index: 1; left: -16px; bottom: 26px; width: 48px; height: 48px; overflow: visible; fill: none; stroke: #3c423f; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.trail-doodle { position: absolute; z-index: 1; left: 18px; bottom: 22px; width: 28px; height: 28px; overflow: visible; fill: none; color: #5b6560; }
 .trail-doodle path { stroke-dasharray: 1; stroke-dashoffset: 1; }
 [data-reached] .trail-doodle path { stroke-dashoffset: 0; animation: doodle 900ms cubic-bezier(0.5, 0, 0.3, 1) 120ms backwards; }
 [data-reached] .trail-doodle { animation: doodle-bob 3.6s ease-in-out 1.2s infinite; transform-origin: 50% 100%; }
@@ -657,8 +657,9 @@ body:has(.canopy) .top .icon-btn kbd { color: inherit; box-shadow: inset 0 0 0 1
 .trail li[data-next] .trail-sprout { animation: sprout-sway 4s ease-in-out infinite; animation-delay: calc(var(--n, 0) * -1.1s); }
 .trail li[data-next]:nth-child(2n) .trail-sprout { animation-duration: 4.8s; }
 @keyframes sprout-sway { 0%, 100% { rotate: -5deg; } 50% { rotate: 5deg; } }
-[data-theme="dark"] .trail-doodle { stroke: #d4d4d0; }
-@media (max-width: 640px) { .trail-doodle { display: none; } }
+[data-theme="dark"] .trail-doodle { color: #b8b8b4; }
+/* Down the page: the doodle sits just up and to the right of its dot */
+@media (max-width: 900px) { .trail-doodle { left: calc(50% + 12px); bottom: calc(50% + 4px); width: 24px; height: 24px; } }
 /* Timeline page: stops pop in one after another as the pencil line draws down */
 .path .stop > i, .path .stop > .man, .path .stop > svg { animation: stop-in 600ms var(--spring) both; animation-delay: calc(200ms + var(--n, 0) * 230ms); }
 @keyframes stop-in { from { transform: scale(0); opacity: 0; } }
