@@ -1,0 +1,19 @@
+/* Layout for the demo only. The style itself is in brutal.css. */
+.jam { display: grid; place-items: center; background: #fff5e6; }
+.jam-card { width: min(88%, 560px); padding: clamp(20px, 7cqh, 36px); font-size: 17px; }
+.jam-date { display: inline-block; padding: 4px 12px; font-weight: 700; font-size: 15px; }
+.jam-title { margin-block: 0.35em 0.25em; font-size: clamp(36px, 8.4cqw, 76px); letter-spacing: -0.045em; }
+.jam-card .brutal-button { margin-top: 20px; --paint: #fffdf7; }
+
+.jam-mini .jam-card { width: 82%; padding: 4cqw 4.6cqw 4.6cqw; font-size: 3.4cqw; transition: border-color 400ms ease, box-shadow 400ms ease, background-color 400ms ease; }
+.jam-mini .jam-title { font-size: 8.4cqw; margin-top: 0; white-space: nowrap; }
+.jam-mini .brutal-button { display: inline-block; margin-top: 3cqw; padding: 2cqw 3.4cqw; }
+.jam-mini .brutal { --line: 2px; --drop: 5px; --corner: 10px; }
+.jam-mini[data-on="-1"] .brutal { background: #fff; }
+.jam-mini:is([data-on="-1"], [data-on="0"]) .brutal { border-color: transparent; }
+.jam-mini:is([data-on="-1"], [data-on="0"], [data-on="1"]) .brutal { box-shadow: 0 0 0 #111; }
+.jam-mini[data-on="3"] .brutal-button { animation: jam-push 1.3s ease 2; }
+@keyframes jam-push {
+  0%, 25%, 75%, 100% { transform: none; box-shadow: var(--drop) var(--drop) 0 #111; }
+  36%, 60% { transform: translate(var(--drop), var(--drop)); box-shadow: 0 0 0 #111; }
+}

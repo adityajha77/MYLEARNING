@@ -1,0 +1,57 @@
+/* Neobrutalism: flat colour, a black line, a shadow with no blur. */
+.brutal {
+  --paint: #ffd23f;
+  --line: 2.4px;
+  --corner: 14px;
+  --drop: 4px;
+
+  color: #111;
+  background: var(--paint);
+  border: var(--line) solid #111;
+  border-radius: var(--corner);
+  box-shadow: var(--drop) var(--drop) 0 #111;
+}
+
+/* Type is the decoration: big, heavy and tight. */
+.brutal-title {
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+/* Buttons are small cards that you can push. */
+.brutal-button {
+  --corner: 10px;
+
+  position: relative;
+  padding: 12px 18px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+/* Pressed: move by the shadow's size and the shadow is gone. */
+.brutal-button:active {
+  transform: translate(var(--drop), var(--drop));
+  box-shadow: 0 0 0 #111;
+}
+
+/* Keep the spot it left clickable, or a press near the edge is lost. */
+.brutal-button:active::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--drop) * -1 - var(--line));
+}
+
+/* The ring sits outside the shadow, so the two never merge. */
+.brutal-button:focus-visible {
+  outline: 3px solid #111;
+  outline-offset: calc(var(--drop) + 3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brutal-button {
+    transition: none;
+  }
+}

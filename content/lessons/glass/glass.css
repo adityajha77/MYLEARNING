@@ -1,0 +1,37 @@
+/* Glass: blur what is behind, tint it, then light the edge. */
+.glass {
+  --blur: 14px;
+  --tint: 0.6;
+
+  color: #fff;
+  border-radius: 24px;
+
+  /* Blur removes the detail that fights with your text. */
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(150%);
+  backdrop-filter: blur(var(--blur)) saturate(150%);
+
+  /* Tint is what makes white text readable. */
+  background: rgb(14 32 18 / var(--tint));
+
+  /* A bright rim and a top highlight make it look like a pane. */
+  border: 1px solid rgb(255 255 255 / 0.28);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 12px 32px -12px rgb(0 0 0 / 0.45);
+}
+
+/* No blur support: use a nearly solid tint. */
+@supports not (backdrop-filter: blur(1px)) {
+  .glass {
+    background: rgb(14 32 18 / 0.88);
+  }
+}
+
+/* Some people ask their system for less transparency. */
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgb(14 32 18);
+  }
+}

@@ -1,0 +1,147 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+// Lesson card pictures: flat drawings in the pencil man's style. Each plays once
+// when it comes on screen and keeps playing while the card is hovered or focused.
+// It always finishes the loop it is in, so it never snaps back.
+
+const INK = { stroke: "#15201B", strokeWidth: 3.5, strokeLinejoin: "round", strokeLinecap: "round" } as const;
+
+function Brutal() {
+  return (
+    <svg viewBox="0 0 320 180" aria-hidden="true">
+      <rect width="320" height="180" fill="#F7D3D8" />
+      <rect x="76" y="50" width="196" height="108" rx="14" fill="#15201B" />
+      <rect x="66" y="40" width="196" height="108" rx="14" fill="#F7C325" {...INK} />
+      <rect x="86" y="60" width="124" height="15" rx="7.5" fill="#15201B" />
+      <rect x="86" y="83" width="88" height="8" rx="4" fill="#15201B" opacity="0.5" />
+      <rect x="92" y="110" width="74" height="26" rx="13" fill="#15201B" />
+      <g className="nb-button">
+        <rect x="86" y="104" width="74" height="26" rx="13" fill="#fff" {...INK} />
+        <rect x="102" y="114" width="42" height="6" rx="3" fill="#15201B" />
+      </g>
+      <g className="nb-cursor">
+        <path d="M0 0V27L7.5 20.5 12.5 32 18 29.5 13 18.5H22Z" fill="#fff" {...INK} strokeWidth="3" />
+      </g>
+    </svg>
+  );
+}
+
+function Leaves() {
+  return (
+    <g>
+      <rect width="320" height="180" fill="#BFE0E6" />
+      <circle cx="160" cy="70" r="26" fill="#FFF5C2" />
+      <path d="M-10 190L120 40M330 190L196 34M40 -10L150 70M300 -10L182 72" stroke="#15201B" strokeWidth="20" strokeLinecap="round" />
+      <path d="M-10 190L120 40M330 190L196 34M40 -10L150 70M300 -10L182 72" stroke="#6B4A2E" strokeWidth="13" strokeLinecap="round" />
+      {[
+        [30, 30, 34, "#2F7D3E"], [86, 8, 30, "#4E9B3A"], [16, 92, 26, "#4E9B3A"], [64, 62, 22, "#7DBA45"],
+        [290, 26, 34, "#2F7D3E"], [236, 6, 28, "#7DBA45"], [304, 96, 28, "#4E9B3A"], [252, 60, 22, "#2F7D3E"],
+        [118, 160, 26, "#2F7D3E"], [206, 166, 30, "#4E9B3A"], [160, 186, 24, "#7DBA45"], [40, 160, 24, "#7DBA45"], [286, 160, 24, "#2F7D3E"],
+      ].map(([x, y, r, c], i) => (
+        <circle key={i} cx={x} cy={y} r={r} fill={c as string} stroke="#15201B" strokeWidth="3" />
+      ))}
+    </g>
+  );
+}
+
+function Glass() {
+  // The pane is real frosted glass (backdrop-filter), so moving it costs the GPU, not a redraw.
+  return (
+    <>
+      <svg viewBox="0 0 320 180" aria-hidden="true"><Leaves /></svg>
+      <div className="gl-pane" aria-hidden="true">
+        <i className="gl-shine" />
+        <b />
+        <strong>24°</strong>
+        <b />
+      </div>
+    </>
+  );
+}
+
+function Scribble() {
+  return (
+    <svg viewBox="0 0 320 180" aria-hidden="true">
+      <rect width="320" height="180" fill="#E3ECE5" />
+      <rect x="42" y="22" width="236" height="136" rx="12" fill="#fff" {...INK} />
+      <path d="M42 46H278" {...INK} />
+      <circle cx="58" cy="34" r="3.5" fill="#15201B" />
+      <circle cx="70" cy="34" r="3.5" fill="#15201B" />
+      <circle cx="82" cy="34" r="3.5" fill="#15201B" />
+      <g className="sc-a">
+        <rect x="62" y="64" width="130" height="16" rx="8" fill="#15201B" />
+        <rect x="62" y="88" width="96" height="8" rx="4" fill="#15201B" opacity="0.45" />
+        <rect x="62" y="110" width="66" height="22" rx="11" fill="#1E6B49" />
+        <path d="M196 132Q190 96 226 88Q262 96 256 132Z" fill="#E2A35C" {...INK} />
+        <path d="M210 112L220 100M224 116L236 102M238 120L246 110" fill="none" {...INK} strokeWidth="3" />
+      </g>
+      <g className="sc-b">
+        {[64, 92, 120].map((y) => (
+          <g key={y}>
+            <circle cx="70" cy={y + 6} r="6" fill="#F7C325" stroke="#15201B" strokeWidth="2.5" />
+            <rect x="86" y={y + 1} width="110" height="10" rx="5" fill="#15201B" />
+            <rect x="222" y={y + 1} width="36" height="10" rx="5" fill="#15201B" opacity="0.4" />
+          </g>
+        ))}
+      </g>
+      <path
+        className="sc-line"
+        pathLength={1}
+        d="M20 30C80 0 30 110 110 70S130 170 190 110S220 10 270 60S250 170 310 160"
+        fill="none"
+        stroke="#F7C325"
+        strokeWidth="46"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+const ART: Record<string, () => React.ReactElement> = { neobrutalism: Brutal, glass: Glass, "page-scribble": Scribble };
+
+export function Cover({ slug }: { slug: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current!;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const card = el.closest("a") ?? el;
+    let held = false;
+    const play = () => el.setAttribute("data-run", "");
+    const enter = () => {
+      held = true;
+      play();
+    };
+    const leave = () => (held = false);
+    // Stop only at the end of a loop, where the drawing is back where it started.
+    const lap = () => {
+      if (!held) el.removeAttribute("data-run");
+    };
+    const seen = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        play();
+        seen.disconnect();
+      },
+      { threshold: 0.6 },
+    );
+    seen.observe(el);
+    el.addEventListener("animationiteration", lap);
+    card.addEventListener("pointerenter", enter);
+    card.addEventListener("pointerleave", leave);
+    card.addEventListener("focusin", enter);
+    card.addEventListener("focusout", leave);
+    return () => {
+      seen.disconnect();
+      el.removeEventListener("animationiteration", lap);
+      card.removeEventListener("pointerenter", enter);
+      card.removeEventListener("pointerleave", leave);
+      card.removeEventListener("focusin", enter);
+      card.removeEventListener("focusout", leave);
+    };
+  }, []);
+  const Art = ART[slug];
+  return <div ref={ref} className={`cover cover-${slug}`}>{Art && <Art />}</div>;
+}

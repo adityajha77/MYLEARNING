@@ -1,0 +1,20 @@
+"use client";
+
+import type { ComponentType } from "react";
+import { BrutalDemo, BrutalMini } from "@/content/lessons/neobrutalism/demo";
+import { GlassDemo, GlassMini } from "@/content/lessons/glass/demo";
+import { ScribbleDemo, ScribbleMini } from "@/content/lessons/page-scribble/demo";
+
+export type MiniProps = {
+  /** Which step to show. */
+  step: number;
+  /** Goes up on every play. The same step with a new run plays again. */
+  run: number;
+};
+
+/** Each lesson's big demo, and the small one that follows its steps. */
+export const DEMOS: Record<string, { Demo: ComponentType; Mini: ComponentType<MiniProps> }> = {
+  "page-scribble": { Demo: ScribbleDemo, Mini: ScribbleMini },
+  neobrutalism: { Demo: BrutalDemo, Mini: BrutalMini },
+  glass: { Demo: GlassDemo, Mini: GlassMini },
+};

@@ -1,0 +1,19 @@
+/* Layout for the demo only. The glass itself is in glass.css. */
+.canopy-stage { display: grid; place-items: center; background: #24451a url("/canopy.webp") center / cover; }
+.pane { width: min(84%, 400px); padding: 24px 28px; cursor: grab; touch-action: none; user-select: none; }
+.pane:active { cursor: grabbing; }
+.pane:focus-visible { outline: 3px solid #fff; border-radius: 24px; }
+.pane-place { font-weight: 600; }
+.pane-temp { margin-block: 8px 12px; font-size: 84px; font-weight: 600; letter-spacing: -0.05em; line-height: 0.9; }
+
+.contrast { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-height: 44px; }
+.contrast b { font-weight: 600; font-size: 20px; }
+.contrast-word { padding: 2px 10px; border-radius: 99px; font-size: 15px; font-weight: 600; color: #fff; background: #a3341f; }
+.contrast[data-ok="true"] .contrast-word { background: #1f6b45; }
+
+.canopy-mini .pane { width: 58%; padding: 4cqw 4.6cqw; font-size: 3.4cqw; cursor: inherit; --blur: 8px; transition: background-color 500ms ease, border-color 500ms ease, box-shadow 500ms ease, backdrop-filter 500ms ease; }
+.canopy-mini .pane-temp { font-size: 14cqw; margin-block: 1.4cqw 2cqw; }
+.canopy-mini[data-on="-1"] .pane { -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); }
+.canopy-mini:is([data-on="-1"], [data-on="0"]) .pane { background: rgb(14 32 18 / 0); }
+.canopy-mini:is([data-on="-1"], [data-on="0"], [data-on="1"]) .pane { border-color: transparent; box-shadow: none; }
+.canopy-mini[data-on="3"] .pane { background: rgb(14 32 18); -webkit-backdrop-filter: none; backdrop-filter: none; }
