@@ -41,6 +41,8 @@ export default function Home() {
           </div>
         </section>
 
+        <div className="field">
+          <span className="field-haze" aria-hidden="true"><i /><i /><i /><i /></span>
         <section className="wrap band" aria-labelledby="parts">
           <h2 id="parts">What are you building?</h2>
           <SideRows />
@@ -53,6 +55,7 @@ export default function Home() {
           </div>
           <Trail />
         </section>
+        </div>
       </main>
       <Footer grass />
     </>

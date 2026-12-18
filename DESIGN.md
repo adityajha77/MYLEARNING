@@ -68,3 +68,7 @@ Search: header button, Ctrl K or `/`. It lists lessons, planned topics, shelves 
 - Meadow plants are decoration only and link nowhere. In "visit" he just walks over and points.
 - The headline keeps the height of its tallest word pair, so nothing below it moves when the words change.
 - Side padding is `--gutter` (24px to 64px). The header is taller, and on phones the header, hero, deck and meadow all fit on the first screen.
+- Mark: an open green book with a yellow ribbon (`components/BookMark.tsx`, same drawing in `app/icon.svg`), shown beside the wordmark.
+- The Learn menu closes on scroll, wheel, touch-move, resize, window blur and page change.
+- Home middle (`.field`): slow, blurred haze in green, yellow, blue and peach behind a faint dot grid. The subject rows sit on a light glass panel.
+- Footer: "MyLearning" carved into a log, with bark grain, a knot, a ringed cut end and a sprout. The man stands beside it.

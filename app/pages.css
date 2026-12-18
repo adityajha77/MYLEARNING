@@ -793,3 +793,69 @@ body:has(.canopy) .top .icon-btn kbd { color: inherit; box-shadow: inset 0 0 0 1
 .hero h1 { font-size: clamp(38px, min(4.4vw, 7svh), 72px); }
 @media (min-width: 641px) { .meadow { height: clamp(190px, 30svh, 320px); } }
 @media (max-width: 640px) and (max-height: 720px) { .deck-card { height: 150px; } .deck-card svg { display: none; } .meadow { height: 150px; } .hero-copy p { margin: 10px 0 16px; } }
+
+/* The book mark beside the wordmark */
+.logo { display: inline-flex; align-items: center; gap: 10px; }
+.book-mark { width: 30px; height: 30px; flex: none; transition: rotate 320ms var(--spring); }
+.logo:hover .book-mark { rotate: -8deg; }
+@media (max-width: 640px) { .book-mark { width: 26px; height: 26px; } }
+
+/* The middle of the home page: a soft haze of the meadow's colours behind a faint dot grid,
+   so the long light stretch between the soil and the footer is not a blank sheet */
+.field { position: relative; isolation: isolate; padding-bottom: 72px; }
+.field-haze { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.field-haze::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle, rgb(21 32 27 / 0.13) 1.1px, transparent 1.4px); background-size: 26px 26px; -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+.field-haze i { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.34; animation: haze 26s ease-in-out infinite alternate; }
+.field-haze i:nth-child(1) { left: -8%; top: 6%; width: 46vw; height: 40vw; max-width: 720px; max-height: 620px; background: #8fd1a7; }
+.field-haze i:nth-child(2) { right: -10%; top: 22%; width: 40vw; height: 36vw; max-width: 640px; max-height: 560px; background: #f7d56b; animation-delay: -8s; }
+.field-haze i:nth-child(3) { left: 18%; bottom: 2%; width: 44vw; height: 32vw; max-width: 700px; max-height: 500px; background: #9cc7e8; opacity: 0.26; animation-delay: -14s; }
+.field-haze i:nth-child(4) { right: 6%; bottom: -6%; width: 30vw; height: 26vw; max-width: 460px; max-height: 400px; background: #f2b8a2; opacity: 0.24; animation-delay: -20s; }
+@keyframes haze { to { translate: 4vw 3vw; scale: 1.12; } }
+[data-theme="dark"] .field-haze i { opacity: 0.16; }
+[data-theme="dark"] .field-haze::before { background-image: radial-gradient(circle, rgb(255 255 255 / 0.09) 1.1px, transparent 1.4px); }
+@media (max-width: 640px) { .field-haze i { filter: blur(60px); width: 90vw; height: 70vw; } }
+@media (prefers-reduced-motion: reduce) { .field-haze i { animation: none; } }
+/* Rows sit on the haze, so give them a light glass to read against */
+.sides { background: rgb(255 255 255 / 0.45); border-radius: 20px; border-top: 0; padding: 8px 24px; box-shadow: 0 0 0 1px var(--line); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.sides li:last-child { border-bottom: 0; }
+[data-theme="dark"] .sides { background: rgb(18 18 18 / 0.55); }
+@media (max-width: 900px) { .sides { padding: 4px 16px; } }
+
+/* Footer: the name carved into a log lying on the ground */
+.foot-mark { padding-top: 40px; }
+.log { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; height: clamp(84px, 12vw, 190px); padding-inline: clamp(24px, 3.4vw, 56px) clamp(56px, 7vw, 120px); border-radius: 999px 0 0 999px / 50% 0 0 50%;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.16), transparent 30%, transparent 62%, rgb(0 0 0 / 0.38)),
+    #7a5134;
+  box-shadow: inset 0 -6px 0 rgb(0 0 0 / 0.18), 0 18px 24px -16px rgb(0 0 0 / 0.7); }
+/* Bark: long uneven grain lines, kept inside the log */
+.log-bark { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; opacity: 0.55;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 9px, rgb(40 22 10 / 0.55) 9px 11px, transparent 11px 17px, rgb(40 22 10 / 0.35) 17px 18px, transparent 18px 26px),
+    repeating-linear-gradient(90deg, transparent 0 140px, rgb(40 22 10 / 0.25) 140px 143px, transparent 143px 260px);
+  -webkit-mask-image: linear-gradient(90deg, #000, #000 70%, rgb(0 0 0 / 0.6)); mask-image: linear-gradient(90deg, #000, #000 70%, rgb(0 0 0 / 0.6)); }
+.log-bark::after { content: ""; position: absolute; left: 62%; top: 30%; width: clamp(16px, 2vw, 30px); aspect-ratio: 1.6; border-radius: 50%; background: #3b2313; box-shadow: 0 0 0 4px #5e3b23, 0 0 0 7px rgb(40 22 10 / 0.5); }
+/* The cut end, with its rings */
+.log-end { position: absolute; right: calc(-0.28 * clamp(84px, 12vw, 190px)); top: 0; bottom: 0; aspect-ratio: 0.56; border-radius: 50%;
+  background: radial-gradient(ellipse at 46% 52%, #b37a45 0 4%, #e7c48f 5% 9%, #c99358 10% 15%, #e7c48f 16% 24%, #c99358 25% 30%, #e2bb84 31% 40%, #c48d53 41% 46%, #e2bb84 47% 56%, #b98149 57% 62%, #dcb27a 63% 72%, #6b4128 73% 82%, #4a2b17 83%);
+  box-shadow: inset -3px 0 0 rgb(0 0 0 / 0.15); }
+.foot .foot-word { position: relative; font-size: clamp(40px, 8.4vw, 136px); line-height: 1; letter-spacing: -0.05em; color: #3a2112; text-shadow: 0 2px 0 rgb(255 220 170 / 0.28), 0 -1px 0 rgb(0 0 0 / 0.5); }
+/* A sprout growing out of the bark */
+.log-sprout { position: absolute; left: 18%; top: 0; width: 34px; height: 30px; translate: 0 -82%; }
+.log-sprout::before { content: ""; position: absolute; left: 15px; bottom: 0; width: 3px; height: 22px; border-radius: 2px; background: #3f8f5c; }
+.log-sprout i { position: absolute; top: 2px; width: 16px; height: 9px; border-radius: 0 100% 0 100%; background: #5fb67c; border: 1.5px solid #15201b; }
+.log-sprout i:first-child { left: 1px; rotate: -18deg; border-radius: 100% 0 100% 0; }
+.log-sprout i:last-child { left: 17px; rotate: 18deg; }
+.foot-man { align-self: flex-end; margin-left: clamp(40px, 6vw, 96px); }
+@media (max-width: 640px) {
+  .log { height: 68px; padding-inline: 18px 40px; }
+  .log-end { right: -19px; }
+  .foot .foot-word { font-size: 9.6vw; }
+  .log-sprout { scale: 0.8; transform-origin: 50% 100%; }
+  .foot-man { width: 72px; margin-left: 30px; }
+}
+.log { border-radius: 999px 0 0 999px; }
+.foot .foot-word { font-size: clamp(34px, 6.4vw, 104px); }
+.log-sprout { scale: 1.5; transform-origin: 50% 100%; translate: 0 -100%; }
+.log-sprout::before { height: 16px; }
+@media (max-width: 640px) { .foot .foot-word { font-size: 8.4vw; } .log-sprout { scale: 1.1; } }

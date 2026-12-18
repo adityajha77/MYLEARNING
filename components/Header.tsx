@@ -2,7 +2,8 @@
 
 import { usePathname } from "next/navigation";
 import { Popover } from "radix-ui";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { BookMark } from "./BookMark";
 import { CATEGORIES } from "@/content/categories";
 import { onSide } from "@/content/shelves";
 import { Search } from "./Search";
@@ -19,9 +20,27 @@ export function Header({ children }: { children?: React.ReactNode }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const inside = CATEGORIES.some((c) => path === c.href);
+  // The menu goes away as soon as you do something else: scroll, resize, switch tabs or change page.
+  useEffect(() => {
+    if (!open) return;
+    const close = () => setOpen(false);
+    addEventListener("scroll", close, { passive: true });
+    addEventListener("wheel", close, { passive: true });
+    addEventListener("touchmove", close, { passive: true });
+    addEventListener("resize", close);
+    addEventListener("blur", close);
+    return () => {
+      removeEventListener("scroll", close);
+      removeEventListener("wheel", close);
+      removeEventListener("touchmove", close);
+      removeEventListener("resize", close);
+      removeEventListener("blur", close);
+    };
+  }, [open]);
+  useEffect(() => setOpen(false), [path]);
   return (
     <header className="wrap top">
-      <ZipLink href="/" className="logo">MyLearning</ZipLink>
+      <ZipLink href="/" className="logo"><BookMark />MyLearning</ZipLink>
       <nav aria-label="Main">
         <Popover.Root open={open} onOpenChange={setOpen}>
           <Popover.Trigger className="learn" data-here={inside || undefined}>
