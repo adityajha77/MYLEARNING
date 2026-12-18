@@ -103,7 +103,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .panel { container: panel / inline-size; position: sticky; top: 24px; border-radius: 16px; background: var(--soil-2); box-shadow: 0 0 0 1px var(--soil-3); overflow: hidden; }
 .panel-bar { display: flex; align-items: center; gap: 16px; padding: 12px; border-bottom: 1px solid var(--soil-3); }
 .panel-file { flex: 1; font-size: 15px; color: var(--chalk-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.panel-body { height: min(620px, 74vh); overflow: auto; overscroll-behavior: contain; scrollbar-color: #5b4d43 transparent; scrollbar-width: thin; }
+.panel-body { height: min(620px, 74vh); overflow: auto; scrollbar-color: #5b4d43 transparent; scrollbar-width: thin; }
 .panel-body:focus-visible { outline-offset: -2px; }
 .code { position: relative; min-width: 100%; width: max-content; }
 .code pre { padding: 64px 20px 20px; font: 400 13px/22px var(--font-mono), monospace; font-variant-ligatures: none; tab-size: 2; }

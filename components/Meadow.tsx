@@ -23,6 +23,9 @@ export function Meadow({ plants, sprouts }: { plants: Plant[]; sprouts: number }
   const walker = useRef<HTMLButtonElement>(null);
   const body = useRef<SVGSVGElement>(null);
   const hop = useRef(false);
+  // Two quick taps: he gets on his pencil, flies off, and comes back a few seconds later.
+  const away = useRef(false);
+  const taps = useRef<number[]>([]);
   const scrawl = useRef<HTMLSpanElement>(null);
   const crumbs = useRef<HTMLSpanElement>(null);
 
@@ -72,6 +75,8 @@ export function Meadow({ plants, sprouts }: { plants: Plant[]; sprouts: number }
     let fly = still ? 1 : 0; // 0 in the air, 1 on the ground
     let tilt = 0;
     let lie = 0; // 0 up, 1 lying on his back asleep
+    let leaving = false;
+    let gone = 0; // seconds left before he flies back
     let now: Pose = SOLVED.ride;
 
     // When nobody points at the meadow for a while he finds something to do.
@@ -288,6 +293,42 @@ export function Meadow({ plants, sprouts }: { plants: Plant[]; sprouts: number }
         s.stem.style.transform = `rotate(${s.bend.toFixed(4)}rad)`;
       }
 
+      if (away.current && fly === 1 && !leaving) {
+        away.current = false;
+        stopAct();
+        leaving = true;
+        lift = vLift = landing = lie = 0;
+        spot.removeAttribute("data-asleep");
+        spot.style.pointerEvents = "none";
+        g1.gust(x, 8);
+        g2.gust(x, 10);
+      }
+      if (gone > 0) {
+        gone -= Math.min(0.05, real);
+        if (gone > 0) return;
+        spot.style.visibility = "visible";
+        face = -1;
+      }
+      if (leaving) {
+        // The way in, run backwards: up off the ground and away to the top right.
+        fly = Math.max(0, fly - Math.min(0.05, real) / 2.2);
+        face = 1;
+        const run = Math.min(wide * 0.75, 900);
+        const e = (1 - Math.cos(Math.PI * fly)) / 2;
+        const left = 1 - e;
+        const ax = x + run * left;
+        const ay = high * left * left * (1.15 - 0.15 * left) + 46 * Math.sin(e * Math.PI * 2.5) * left;
+        tilt += (-16 * Math.sin(Math.PI * Math.min(1, fly * 1.4)) - tilt) * Math.min(1, real * 6);
+        show(SOLVED.ride, Math.min(1, real * 10), ax, ay, tilt);
+        spot.style.opacity = String(Math.min(1, fly * 6));
+        if (fly === 0) {
+          leaving = false;
+          gone = 3 + Math.random() * 2;
+          spot.style.visibility = "hidden";
+        }
+        return;
+      }
+
       if (fly < 1) {
         // One smooth curve in from the top right, with a lazy loop of height on the way,
         // eased at both ends so he slows into the landing.
@@ -304,7 +345,9 @@ export function Meadow({ plants, sprouts }: { plants: Plant[]; sprouts: number }
         const dive = (Math.atan2(a.y - b.y, Math.max(1.5, a.x - b.x)) * 180) / Math.PI;
         tilt += (-Math.max(-22, Math.min(30, dive * 0.7)) * Math.min(1, (1 - fly) * 5) - tilt) * Math.min(1, real * 9);
         show(SOLVED.ride, 1, a.x, a.y, tilt);
+        spot.style.opacity = String(Math.min(1, fly * 6));
         if (fly === 1) {
+          spot.style.opacity = "";
           spot.style.pointerEvents = "";
           landing = 0.42;
           g1.gust(x, 7);
@@ -450,7 +493,14 @@ export function Meadow({ plants, sprouts }: { plants: Plant[]; sprouts: number }
         </div>
       </div>
       <span ref={scrawl} className="scrawl" aria-hidden="true" />
-      <button ref={walker} type="button" className="walker" style={{ visibility: "hidden" }} data-gardener aria-label="Make the gardener jump" onClick={() => (hop.current = true)}>
+      <button ref={walker} type="button" className="walker" style={{ visibility: "hidden" }} data-gardener aria-label="Make the gardener jump. Tap twice and he flies off" onClick={() => {
+          const now = performance.now();
+          taps.current = [...taps.current.filter((t) => now - t < 900), now];
+          if (taps.current.length >= 2) {
+            taps.current = [];
+            away.current = true;
+          } else hop.current = true;
+        }}>
         <Gardener ref={body} pose="ride" />
         <span className="zzz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>
       </button>
