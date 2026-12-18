@@ -5,7 +5,7 @@ import { SHELVES, onShelf } from "@/content/shelves";
 import { LessonCard, PlannedCard } from "./Cards";
 import { Footer } from "./Footer";
 import { ManScene } from "./ManScene";
-import { ViewSwitch, restoreView } from "./ViewSwitch";
+import { ViewSwitch } from "./ViewSwitch";
 
 // Every lesson, posted or planned, numbered in date order.
 const ORDER = [...LESSONS.map((l) => ({ key: l.slug, date: l.date })), ...NEXT.map((n) => ({ key: n.title, date: n.date }))]
@@ -21,7 +21,6 @@ export function SidePage({ side }: { side: Side }) {
   return (
     <>
       <main id="main" className="wrap side">
-        <script dangerouslySetInnerHTML={{ __html: restoreView }} />
         <header className="page-head">
           <h1>{title}</h1>
           <p>{text}</p>

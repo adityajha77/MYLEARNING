@@ -7,10 +7,9 @@ import { useEffect, useState } from "react";
 
 const VIEWS = ["list", "card", "pack"] as const;
 type View = (typeof VIEWS)[number];
-const KEY = "mylearnings-view";
+import { VIEW_KEY as KEY } from "@/lib/boot";
 
 /** Runs before the page paints, so a remembered view never flashes the default first. */
-export const restoreView = `try{var v=localStorage.getItem("${KEY}");if(v==="list"||v==="pack")document.documentElement.dataset.view=v}catch(e){}`;
 
 const ICON: Record<View, React.ReactNode> = {
   list: <path d="M4 5h12M4 10h12M4 15h12" />,

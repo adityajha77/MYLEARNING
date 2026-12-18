@@ -4,10 +4,9 @@ import { useEffect, useState } from "react";
 
 // Day or night. Follows the system until you pick one, then remembers it.
 
-const KEY = "mylearnings-theme";
+import { THEME_KEY as KEY } from "@/lib/boot";
 
 /** Runs before paint so the page never flashes the wrong theme. */
-export const restoreTheme = `try{var t=localStorage.getItem("${KEY}");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}`;
 
 export function ThemeToggle() {
   const [dark, setDark] = useState(false);
