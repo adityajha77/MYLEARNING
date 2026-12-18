@@ -1,12 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import type { Lesson } from "@/content/lessons/types";
 import { makeGrass, windAt, type Pointer } from "@/lib/grass";
 import { HALF_PENCIL, SOLVED, STEP, blend, rig, walking, type Pose } from "@/lib/man";
 import { Gardener } from "./Gardener";
 import { Bloom, Sprout } from "./Plants";
-import { ZipLink } from "./Zip";
 
 type Plant = Pick<Lesson, "slug" | "tag" | "bloom">;
 /** How far he sinks when he lies down, in drawing units: his back ends up in the grass. */
@@ -26,9 +25,6 @@ export function Meadow({ plants, sprouts }: { plants: Plant[]; sprouts: number }
   const hop = useRef(false);
   const scrawl = useRef<HTMLSpanElement>(null);
   const crumbs = useRef<HTMLSpanElement>(null);
-  // "Visit": he walks to a plant, points, and a note offers that lesson.
-  const [tip, setTip] = useState<{ href: string; tag: string; left: number } | null>(null);
-  const tipHover = useRef(false);
 
   useEffect(() => {
     const el = root.current!;
@@ -83,14 +79,7 @@ export function Meadow({ plants, sprouts }: { plants: Plant[]; sprouts: number }
     type Act = { kind: Kind; t: number; word: string; from: number; ink: number; out: boolean; to?: HTMLElement };
     const WORDS = ["hi", "O(n)", "git push", "<div>", "nice"];
     const KINDS: Kind[] = ["write", "sit", "visit", "wave", "away", "stretch", "write", "visit"];
-    let tipTimer = 0;
-    const hideTip = () => {
-      clearTimeout(tipTimer);
-      tipTimer = window.setTimeout(function later() {
-        if (tipHover.current) tipTimer = window.setTimeout(later, 1000);
-        else setTip(null);
-      }, 3500);
-    };
+
     let act: Act | null = null;
     let lastKind: Kind | null = null;
     let calm = 0;
@@ -115,10 +104,7 @@ export function Meadow({ plants, sprouts }: { plants: Plant[]; sprouts: number }
     const stopAct = () => {
       if (!act) return;
       if (act.kind === "away") x = clamp(x);
-      if (act.kind === "visit") {
-        act.to?.removeAttribute("data-picked");
-        if (act.out) hideTip();
-      }
+      if (act.kind === "visit") act.to?.removeAttribute("data-picked");
       man.classList.remove("man-wave");
       word.style.opacity = "0";
       goal = clamp(act.kind === "away" ? home() : x);
@@ -186,8 +172,6 @@ export function Meadow({ plants, sprouts }: { plants: Plant[]; sprouts: number }
             const r = to.getBoundingClientRect();
             const c = r.left + r.width / 2 - el.getBoundingClientRect().left;
             lookAt = c;
-            clearTimeout(tipTimer);
-            setTip({ href: to.getAttribute("href") ?? "/", tag: to.getAttribute("aria-label") ?? "", left: c });
           }
           return a.t > 5 ? null : a.t < 4.4 ? SOLVED.point : SOLVED.stand;
         }
@@ -439,7 +423,6 @@ export function Meadow({ plants, sprouts }: { plants: Plant[]; sprouts: number }
     return () => {
       alive = false;
       theme.disconnect();
-      clearTimeout(tipTimer);
       cancelAnimationFrame(raf);
       size.disconnect();
       seen.disconnect();
@@ -455,9 +438,9 @@ export function Meadow({ plants, sprouts }: { plants: Plant[]; sprouts: number }
       <div className="wrap meadow-bed">
         <div className="meadow-cols">
           {plants.map((l, i) => (
-            <ZipLink key={l.slug} href={`/lessons/${l.slug}`} className="plant" aria-label={l.tag} title={l.tag} style={{ "--i": i } as React.CSSProperties} data-plant data-sway>
+            <span key={l.slug} className="plant" style={{ "--i": i } as React.CSSProperties} data-plant data-sway>
               <Bloom kind={l.bloom} />
-            </ZipLink>
+            </span>
           ))}
           {Array.from({ length: sprouts }, (_, i) => (
             <span key={i} className="sprout" data-sway style={{ "--i": i, "--bed": Math.floor(i / 2) } as React.CSSProperties}>
@@ -472,12 +455,6 @@ export function Meadow({ plants, sprouts }: { plants: Plant[]; sprouts: number }
         <span className="zzz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>
       </button>
       <span ref={crumbs} className="crumbs" aria-hidden="true" />
-      {tip && (
-        <ZipLink key={tip.href} href={tip.href} className="meadow-tip" style={{ left: tip.left }} onPointerEnter={() => (tipHover.current = true)} onPointerLeave={() => (tipHover.current = false)}>
-          <small>Try this one</small>
-          {tip.tag}
-        </ZipLink>
-      )}
       <canvas ref={front} className="meadow-grass meadow-front" aria-hidden="true" />
       <span className="flies" aria-hidden="true">
         {Array.from({ length: 9 }, (_, i) => <i key={i} style={{ "--i": i } as React.CSSProperties} />)}

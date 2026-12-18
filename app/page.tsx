@@ -3,7 +3,7 @@ import { Footer } from "@/components/Footer";
 import { Meadow } from "@/components/Meadow";
 import { Deck } from "@/components/Deck";
 import { HeroWords } from "@/components/HeroWords";
-import { ShelfTiles } from "@/components/ShelfTiles";
+import { SideRows } from "@/components/SideRows";
 import { Trail } from "@/components/Trail";
 import { ZipLink } from "@/components/Zip";
 import { LESSONS, NEXT } from "@/content/lessons";
@@ -43,7 +43,7 @@ export default function Home() {
 
         <section className="wrap band" aria-labelledby="parts">
           <h2 id="parts">What are you building?</h2>
-          <ShelfTiles />
+          <SideRows />
         </section>
 
         <section className="wrap band soon" aria-labelledby="soon">

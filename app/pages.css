@@ -722,7 +722,7 @@ body:has(.canopy) .top .icon-btn kbd { color: inherit; box-shadow: inset 0 0 0 1
 
 /* Phones: the deck becomes a row you swipe, every card readable, a slight tilt kept */
 @media (max-width: 640px) {
-  .deck { margin-inline: calc(-1 * clamp(20px, 4vw, 48px)); padding: 22px clamp(20px, 4vw, 48px) 26px; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: clamp(20px, 4vw, 48px); scrollbar-width: none; overscroll-behavior-x: contain; }
+  .deck { margin-inline: calc(-1 * var(--gutter)); padding: 22px var(--gutter) 26px; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; overscroll-behavior-x: contain; }
   .deck::-webkit-scrollbar { display: none; }
   .deck li { flex: none; margin-left: 0; scroll-snap-align: start; --r: calc(var(--i) * 0deg); transform: rotate(calc((var(--i) - 2.5) * 1.4deg)); }
   .deck-card { width: 148px; height: 200px; }
@@ -737,3 +737,58 @@ body:has(.canopy) .top .icon-btn kbd { color: inherit; box-shadow: inset 0 0 0 1
   .foot-man { width: 84px; margin-left: 6px; }
   .foot-hi { left: auto; right: -4px; top: -26%; }
 }
+
+/* Home: the subjects as rows of words, each with a way in */
+.sides { margin-top: 28px; list-style: none; border-top: 1px solid var(--line); }
+.sides li { border-bottom: 1px solid var(--line); }
+.side-row { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1.3fr) minmax(0, 1fr) auto; align-items: center; gap: 12px 32px; padding: 30px 20px 30px 16px; margin-inline: -16px -20px; border-radius: 16px; text-decoration: none; transition: background-color 200ms ease; }
+.side-row::before { content: ""; position: absolute; left: 0; top: 22px; bottom: 22px; width: 4px; border-radius: 4px; background: var(--c); transform: scaleY(0.35); transition: transform 320ms var(--spring); }
+.side-row:hover { background: color-mix(in oklab, var(--c) 7%, transparent); }
+.side-row:hover::before, .side-row:focus-visible::before { transform: scaleY(1); }
+.side-no { font: 600 15px var(--font-mono), monospace; color: var(--muted); }
+.side-main { display: flex; flex-direction: column; gap: 6px; }
+.side-name { font-size: clamp(30px, 3.4vw, 46px); font-weight: 700; letter-spacing: -0.045em; line-height: 1; color: var(--ink); }
+.side-name::after { content: ""; display: inline-block; width: 0.22em; height: 0.22em; margin-left: 0.14em; border-radius: 50%; background: var(--c); vertical-align: 0.08em; }
+.side-line { max-width: 34em; color: var(--muted); font-size: 16px; line-height: 1.45; }
+.side-meta { display: flex; flex-direction: column; gap: 6px; font-size: 16px; }
+.side-shelves { font-weight: 600; color: var(--ink); }
+.side-count { color: var(--muted); }
+.side-count b { color: var(--ink); font-weight: 600; }
+.side-go { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding-inline: 20px 16px; border-radius: 999px; background: var(--ink); color: var(--sky); font-weight: 600; font-size: 16px; white-space: nowrap; transition: background-color 200ms ease, color 200ms ease; }
+.side-go svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: translate 260ms var(--spring); }
+.side-row:hover .side-go { background: var(--c); color: #fff; }
+.side-row:hover .side-go svg { translate: 4px 0; }
+.side-row:active .side-go { scale: 0.97; }
+[data-theme="dark"] .side-name::after { box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.35); }
+[data-theme="dark"] .side-row:hover { background: color-mix(in oklab, var(--c) 22%, transparent); }
+@media (max-width: 900px) {
+  .side-row { grid-template-columns: 40px minmax(0, 1fr); padding: 24px 12px 24px 12px; margin-inline: -12px; }
+  .side-meta, .side-go { grid-column: 2; }
+  .side-go { justify-self: start; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .side-row::before, .side-go svg { transition: none; } }
+
+/* Breathing room: the header sits lower, the hero copy further in */
+@media (min-width: 641px) { .top { padding-top: 12px; height: 88px; } .hero { min-height: calc(100svh - 88px); } }
+.hero-grid { padding-top: clamp(16px, 3svh, 40px); }
+/* Phones: header, hero, deck and meadow all on the first screen */
+@media (max-width: 640px) {
+  .top { height: 104px; padding-top: 14px; }
+  .top nav { width: calc(100% + 16px); margin-inline: -8px; }
+  .hero { min-height: calc(100svh - 104px); }
+  .hero-grid { flex: 1; align-content: start; gap: 8px; padding-top: 8px; }
+  .hero-copy p { margin: 14px 0 20px; font-size: 16px; }
+  .deck { padding-block: 16px 14px; }
+  .deck-card { width: 132px; height: 168px; padding: 12px 12px 11px; }
+  .deck-card svg { width: 54px; height: 40px; margin-top: 8px; }
+  .deck-line { display: none; }
+  .deck-name { font-size: 19px; }
+  .meadow { height: clamp(170px, 24svh, 230px); }
+  .walker { width: clamp(118px, 17svh, 150px); }
+  .plant .bloom { width: clamp(64px, 10svh, 90px); }
+}
+/* The headline keeps room for its longest words; the words sit at the bottom of that room, next to the paragraph */
+.hero h1 { display: flex; flex-direction: column; justify-content: flex-end; }
+.hero h1 { font-size: clamp(38px, min(4.4vw, 7svh), 72px); }
+@media (min-width: 641px) { .meadow { height: clamp(190px, 30svh, 320px); } }
+@media (max-width: 640px) and (max-height: 720px) { .deck-card { height: 150px; } .deck-card svg { display: none; } .meadow { height: 150px; } .hero-copy p { margin: 10px 0 16px; } }

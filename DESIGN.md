@@ -62,3 +62,9 @@ Search: header button, Ctrl K or `/`. It lists lessons, planned topics, shelves 
 - Footer man: random acts on every page. He shows "Say hi" only while he waves.
 - Trail: each milestone dot pops and a small pencil doodle draws itself above it when his line reaches it. On the timeline, the stops pop in one after another.
 - Backend scene: he pumps his pencil into the ground and data disks stack up beside him.
+
+## 19 Dec 2026 changes
+- Home "What are you building?" is a list of subjects, words only: number, name, one line, shelves, counts and an Explore pill. The whole row is the link.
+- Meadow plants are decoration only and link nowhere. In "visit" he just walks over and points.
+- The headline keeps the height of its tallest word pair, so nothing below it moves when the words change.
+- Side padding is `--gutter` (24px to 64px). The header is taller, and on phones the header, hero, deck and meadow all fit on the first screen.
