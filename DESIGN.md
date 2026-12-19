@@ -73,3 +73,5 @@ Search: header button, Ctrl K or `/`. It lists lessons, planned topics, shelves 
 - Home middle (`.field`): slow, blurred haze in green, yellow, blue and peach behind a faint dot grid. The subject rows sit on a light glass panel.
 - Subject pages have no man scene at the foot any more.
 - First DSA lesson: Catalan numbers (`content/lessons/catalan`), with C++ code. The code panel highlights `.cpp` files.
+- DSA lesson: memset for DP tables (`content/lessons/memset`). DevOps lesson: from localhost to a domain name (`content/lessons/domain`), on a new Hosting shelf. The code panel highlights `.sh` files.
+- `AGENTS.md` is the rules file for any AI. `CLAUDE.md`, `GEMINI.md`, `.cursorrules` and `.github/copilot-instructions.md` point to it.

@@ -120,7 +120,37 @@ function Catalan() {
   );
 }
 
-const ART: Record<string, () => React.ReactElement> = { neobrutalism: Brutal, glass: Glass, "page-scribble": Scribble, catalan: Catalan };
+function Memset() {
+  return (
+    <svg viewBox="0 0 320 180" aria-hidden="true">
+      <rect width="320" height="180" fill="#DCE6F5" />
+      <text x="160" y="58" textAnchor="middle" fontFamily="var(--font-mono), monospace" fontWeight="700" fontSize="22" fill="#15201B">memset(dp, -1, ...)</text>
+      {Array.from({ length: 12 }, (_, i) => (
+        <g key={i} className="ct-num" style={{ animationDelay: `${i * 0.06}s` }}>
+          <rect x={46 + (i % 6) * 39} y={80 + Math.floor(i / 6) * 40} width="33" height="33" rx="7" fill={i === 0 ? "#25467D" : "#fff"} stroke="#15201B" strokeWidth="2.5" />
+          <text x={62.5 + (i % 6) * 39} y={102 + Math.floor(i / 6) * 40} textAnchor="middle" fontFamily="var(--font-mono), monospace" fontWeight="700" fontSize="14" fill={i === 0 ? "#fff" : "#25467D"}>-1</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function Domain() {
+  const hops = ["localhost:8080", "203.0.113.10", "example.com", "https://example.com"];
+  return (
+    <svg viewBox="0 0 320 180" aria-hidden="true">
+      <rect width="320" height="180" fill="#F3DED3" />
+      {hops.map((h, i) => (
+        <g key={h} className="ct-num" style={{ animationDelay: `${i * 0.25}s` }}>
+          <rect x={28 + i * 12} y={26 + i * 34} width="230" height="26" rx="13" fill={i === 3 ? "#9A3F1B" : "#fff"} stroke="#15201B" strokeWidth="2.5" />
+          <text x={44 + i * 12} y={44 + i * 34} fontFamily="var(--font-mono), monospace" fontWeight="700" fontSize="13" fill={i === 3 ? "#fff" : "#15201B"}>{h}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+const ART: Record<string, () => React.ReactElement> = { neobrutalism: Brutal, glass: Glass, "page-scribble": Scribble, catalan: Catalan, memset: Memset, domain: Domain };
 
 export function Cover({ slug }: { slug: string }) {
   const ref = useRef<HTMLDivElement>(null);

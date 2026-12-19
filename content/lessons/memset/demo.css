@@ -1,0 +1,27 @@
+/* memset demo: pick a byte, see what every int in the table becomes. */
+.ms { display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: clamp(12px, 2.4cqh, 20px); padding: clamp(16px, 4cqw, 32px); background: #f3f6fb; color: #15201b; }
+.ms-call { font: 600 clamp(15px, 2.6cqw, 22px) / 1.3 var(--font-mono), monospace; }
+.ms-call b { color: #25467d; }
+.ms-int { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.ms-bytes { display: flex; gap: 6px; }
+.ms-byte { display: grid; place-items: center; width: clamp(44px, 9cqw, 64px); aspect-ratio: 1; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px rgb(21 32 27 / 0.14); font: 700 clamp(15px, 2.8cqw, 22px) var(--font-mono), monospace; animation: ms-in 360ms var(--spring) both; animation-delay: calc(var(--i) * 60ms); }
+.ms-eq { font: 700 clamp(22px, 5cqw, 40px) / 1 var(--font-mono), monospace; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.ms-note { flex-basis: 100%; font-size: 15px; color: #4b5560; }
+.ms-note[data-bad] { color: #a23a22; }
+.ms-grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); align-content: start; gap: 4px; overflow: hidden; }
+.ms-cell { min-width: 0; padding: 6px 2px; border-radius: 6px; background: #fff; box-shadow: 0 0 0 1px rgb(21 32 27 / 0.08); font: 600 clamp(10px, 1.6cqw, 13px) var(--font-mono), monospace; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; animation: ms-in 320ms var(--spring) both; animation-delay: calc(var(--i) * 9ms); }
+.ms-cell[data-bad] { color: #a23a22; }
+@keyframes ms-in { from { opacity: 0; transform: translateY(5px); } }
+.ms-pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.ms-chip { min-height: 44px; padding: 0 16px; border-radius: 10px; background: var(--paper, #fff); color: var(--ink); box-shadow: 0 0 0 1px rgb(21 32 27 / 0.16); font: 600 15px var(--font-mono), monospace; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; }
+.ms-chip:active { translate: 0 1px; }
+.ms-chip[data-state="checked"] { background: #25467d; color: #fff; box-shadow: none; }
+.ms-chip:focus-visible { outline: 2px solid #25467d; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ms-byte, .ms-cell { animation: none; } }
+
+/* The small one beside the steps */
+.ms-mini { display: grid; place-content: center; gap: 2.4cqw; background: #f3f6fb; color: #15201b; text-align: center; }
+.ms-mini .ms-bytes { justify-content: center; gap: 1.4cqw; }
+.ms-mini .ms-byte { width: 10cqw; border-radius: 1.6cqw; font-size: 3.6cqw; }
+.ms-mini p { font: 700 5.4cqw / 1.2 var(--font-mono), monospace; }
+.ms-mini small { display: block; margin-top: 1.4cqw; font: 500 3.2cqw var(--font-sans); color: #4b5560; }

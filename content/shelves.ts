@@ -19,6 +19,7 @@ export const SHELVES: Shelf[] = [
   { id: "wallets", side: "Web3", title: "Wallets", text: "Signing in with a key, and what it proves." },
   { id: "contracts", side: "Web3", title: "Contracts", text: "Small programs that live on a chain." },
   { id: "containers", side: "DevOps", title: "Containers", text: "Packing an app so it runs the same everywhere." },
+  { id: "hosting", side: "DevOps", title: "Hosting", text: "Getting an app off your laptop and onto its own address." },
   { id: "pipelines", side: "DevOps", title: "Pipelines", text: "Tests and deploys that run on every push." },
 ];
 

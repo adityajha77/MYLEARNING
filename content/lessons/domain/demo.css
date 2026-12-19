@@ -1,0 +1,51 @@
+/* Domain demo: one address bar that grows up, and the server behind it. */
+.dj { display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: clamp(12px, 2.4cqh, 20px); padding: clamp(16px, 3.6cqw, 32px); background: #f6efe9; color: #15201b; }
+.dj-bar { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px rgb(21 32 27 / 0.14), 0 8px 24px -14px rgb(0 0 0 / 0.3); font: 600 clamp(14px, 2.6cqw, 20px) var(--font-mono), monospace; overflow: hidden; white-space: nowrap; }
+.dj-bar svg { flex: none; width: 18px; height: 18px; }
+.dj-url span { animation: dj-in 380ms var(--spring) both; }
+.dj-url [data-part="scheme"] { color: #9a3f1b; }
+.dj-url [data-part="host"] { color: #15201b; }
+.dj-url [data-part="port"] { color: #a23a22; }
+.dj-url [data-part="path"] { color: #53605a; }
+.dj-who { font-size: 15px; color: #53605a; }
+.dj-who strong { color: #15201b; font-weight: 600; }
+@keyframes dj-in { from { opacity: 0; filter: blur(3px); transform: translateY(3px); } }
+
+.dj-map { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: clamp(8px, 2cqw, 20px); min-height: 0; }
+.dj-node { display: grid; gap: 2px; padding: 10px 12px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px rgb(21 32 27 / 0.12); font-size: 14px; line-height: 1.3; transition: opacity 200ms ease, box-shadow 200ms ease; }
+.dj-node b { font-weight: 600; font-size: 15px; }
+.dj-node small { color: #53605a; font: 500 12px var(--font-mono), monospace; }
+.dj-node[data-off] { opacity: 0.35; }
+.dj-node[data-hot] { box-shadow: 0 0 0 2px #9a3f1b; }
+.dj-vm { display: grid; gap: 8px; padding: 12px; border-radius: 16px; background: rgb(154 63 27 / 0.08); box-shadow: inset 0 0 0 1px rgb(154 63 27 / 0.3); }
+.dj-vm > small { font: 600 12px var(--font-mono), monospace; color: #9a3f1b; }
+.dj-apps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dj-app[data-down] { box-shadow: 0 0 0 2px #a23a22; }
+.dj-app[data-down] small { color: #a23a22; }
+.dj-dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #2f8a4e; vertical-align: 1px; }
+.dj-app[data-down] .dj-dot { background: #a23a22; }
+
+.dj-steps { display: flex; flex-wrap: wrap; gap: 8px; }
+.dj-chip { min-height: 44px; padding: 0 14px; border-radius: 10px; background: var(--paper, #fff); color: var(--ink); box-shadow: 0 0 0 1px rgb(21 32 27 / 0.16); font: 600 15px var(--font-sans); cursor: pointer; transition: background-color 150ms ease, color 150ms ease; }
+.dj-chip:active { translate: 0 1px; }
+.dj-chip[data-state="checked"] { background: #9a3f1b; color: #fff; box-shadow: none; }
+.dj-chip:focus-visible, .dj-act:focus-visible { outline: 2px solid #9a3f1b; outline-offset: 2px; }
+.dj-act { min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: var(--ink); color: var(--sky); font: 600 15px var(--font-sans); cursor: pointer; }
+.dj-act:active { translate: 0 1px; }
+.dj-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.dj-acts p { color: var(--muted); font-size: 15px; }
+
+@media (max-width: 640px) {
+  .dj-map { grid-template-columns: minmax(0, 1fr); }
+  .dj-arrow { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .dj-url span { animation: none; } }
+
+/* The small one beside the steps */
+.dj-mini { display: grid; place-content: center; gap: 2cqw; padding: 0 6cqw; background: #f6efe9; color: #15201b; }
+.dj-mini .dj-bar { min-height: 0; padding: 2.4cqw 3cqw; border-radius: 2cqw; font-size: 4.4cqw; }
+.dj-mini .dj-bar svg { width: 4cqw; height: 4cqw; }
+.dj-mini p { font: 500 3.4cqw / 1.4 var(--font-sans); color: #53605a; text-align: center; }
+
+/* The map needs its full height, so the stage grows instead of cutting it off. */
+.stage.dj.dj:not(.stage-mini) { height: auto; container-type: inline-size; min-height: clamp(340px, 100svh - 440px, 640px); }

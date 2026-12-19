@@ -830,3 +830,8 @@ body:has(.canopy) .top .icon-btn kbd { color: inherit; box-shadow: inset 0 0 0 1
 /* About: the forest starts at the very top, under the header (the header grew to 88px, 104px on phones) */
 @media (min-width: 641px) { .canopy { margin-top: -88px; padding-top: 116px; } }
 @media (max-width: 640px) { .canopy { margin-top: -104px; padding-top: 128px; } }
+
+/* DSA covers: the numbers pop one after another while the card plays */
+.cover .ct-num { transform-box: fill-box; transform-origin: center; }
+.cover[data-run] .ct-num { animation: ct-pop 2.4s var(--spring) infinite both; }
+@keyframes ct-pop { 0% { opacity: 0; transform: translateY(8px); } 14%, 100% { opacity: 1; transform: none; } }

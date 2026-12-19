@@ -2,6 +2,8 @@
 
 import type { ComponentType } from "react";
 import { CatalanDemo, CatalanMini } from "@/content/lessons/catalan/demo";
+import { MemsetDemo, MemsetMini } from "@/content/lessons/memset/demo";
+import { DomainDemo, DomainMini } from "@/content/lessons/domain/demo";
 import { BrutalDemo, BrutalMini } from "@/content/lessons/neobrutalism/demo";
 import { GlassDemo, GlassMini } from "@/content/lessons/glass/demo";
 import { ScribbleDemo, ScribbleMini } from "@/content/lessons/page-scribble/demo";
@@ -18,5 +20,7 @@ export const DEMOS: Record<string, { Demo: ComponentType; Mini: ComponentType<Mi
   "page-scribble": { Demo: ScribbleDemo, Mini: ScribbleMini },
   neobrutalism: { Demo: BrutalDemo, Mini: BrutalMini },
   catalan: { Demo: CatalanDemo, Mini: CatalanMini },
+  memset: { Demo: MemsetDemo, Mini: MemsetMini },
+  domain: { Demo: DomainDemo, Mini: DomainMini },
   glass: { Demo: GlassDemo, Mini: GlassMini },
 };

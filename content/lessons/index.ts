@@ -1,11 +1,13 @@
 import { lesson as catalan } from "./catalan/lesson";
+import { lesson as memset } from "./memset/lesson";
+import { lesson as domain } from "./domain/lesson";
 import { lesson as glass } from "./glass/lesson";
 import { lesson as neobrutalism } from "./neobrutalism/lesson";
 import { lesson as pageScribble } from "./page-scribble/lesson";
 import type { Lesson, Planned } from "./types";
 
 /** Published lessons, newest first. Each one is a plant in the meadow and a stop on the timeline. */
-export const LESSONS: Lesson[] = [catalan, neobrutalism, glass, pageScribble];
+export const LESSONS: Lesson[] = [domain, memset, catalan, neobrutalism, glass, pageScribble];
 
 /** Planned lessons, in order. One a week. Change a date here and every page follows. */
 export const NEXT: Planned[] = [
