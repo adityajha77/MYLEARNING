@@ -9,7 +9,7 @@ export default function Page() {
     <>
       <main id="main" className="wrap">
         <header className="page-head">
-          <h1>A new lesson every Thursday</h1>
+          <h1>A new lesson every week</h1>
         </header>
         <Planner />
       </main>

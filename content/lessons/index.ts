@@ -6,7 +6,7 @@ import type { Lesson, Planned } from "./types";
 /** Published lessons, newest first. Each one is a plant in the meadow and a stop on the timeline. */
 export const LESSONS: Lesson[] = [neobrutalism, glass, pageScribble];
 
-/** Planned lessons, in order. One a week, on Thursdays. Change a date here and every page follows. */
+/** Planned lessons, in order. One a week. Change a date here and every page follows. */
 export const NEXT: Planned[] = [
   { title: "A bento grid that reflows by itself", side: "Frontend", shelf: "styles", date: "2026-12-24" },
   { title: "A theme colour that spreads from the button", side: "Frontend", shelf: "motion", date: "2026-12-31" },
