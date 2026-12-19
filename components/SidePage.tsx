@@ -4,7 +4,6 @@ import { LESSONS, NEXT } from "@/content/lessons";
 import { SHELVES, onShelf } from "@/content/shelves";
 import { LessonCard, PlannedCard } from "./Cards";
 import { Footer } from "./Footer";
-import { ManScene } from "./ManScene";
 import { ViewSwitch } from "./ViewSwitch";
 
 // Every lesson, posted or planned, numbered in date order.
@@ -47,7 +46,6 @@ export function SidePage({ side }: { side: Side }) {
             </section>
           );
         })}
-        <ManScene side={side} />
       </main>
       <Footer />
     </>

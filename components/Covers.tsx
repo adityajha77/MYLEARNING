@@ -100,7 +100,27 @@ function Scribble() {
   );
 }
 
-const ART: Record<string, () => React.ReactElement> = { neobrutalism: Brutal, glass: Glass, "page-scribble": Scribble };
+function Catalan() {
+  return (
+    <svg viewBox="0 0 320 180" aria-hidden="true">
+      <rect width="320" height="180" fill="#DCE6F5" />
+      <g fontFamily="var(--font-mono), monospace" fontWeight="700" textAnchor="middle">
+        <text x="160" y="92" fontSize="54" fill="#15201B" letterSpacing="4">(()())</text>
+        <g fontSize="20" fill="#25467D">
+          {["1", "1", "2", "5", "14", "42"].map((v, i) => (
+            <g key={i} className="ct-num" style={{ animationDelay: `${i * 0.12}s` }}>
+              <rect x={30 + i * 45} y="118" width="38" height="30" rx="8" fill={i === 3 ? "#25467D" : "#fff"} stroke="#15201B" strokeWidth="2.5" />
+              <text x={49 + i * 45} y="139" fill={i === 3 ? "#fff" : "#25467D"}>{v}</text>
+            </g>
+          ))}
+        </g>
+      </g>
+      <path d="M118 30h84" stroke="#F7C325" strokeWidth="8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+const ART: Record<string, () => React.ReactElement> = { neobrutalism: Brutal, glass: Glass, "page-scribble": Scribble, catalan: Catalan };
 
 export function Cover({ slug }: { slug: string }) {
   const ref = useRef<HTMLDivElement>(null);

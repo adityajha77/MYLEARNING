@@ -71,3 +71,5 @@ Search: header button, Ctrl K or `/`. It lists lessons, planned topics, shelves 
 - Mark: an open green book with a yellow ribbon (`components/BookMark.tsx`, same drawing in `app/icon.svg`), shown beside the wordmark.
 - The Learn menu closes on scroll, wheel, touch-move, resize, window blur and page change.
 - Home middle (`.field`): slow, blurred haze in green, yellow, blue and peach behind a faint dot grid. The subject rows sit on a light glass panel.
+- Subject pages have no man scene at the foot any more.
+- First DSA lesson: Catalan numbers (`content/lessons/catalan`), with C++ code. The code panel highlights `.cpp` files.

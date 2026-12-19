@@ -22,7 +22,7 @@ const soil: ThemeRegistration = {
   ],
 };
 
-const highlighter = createHighlighter({ themes: [soil], langs: ["tsx", "css"] });
+const highlighter = createHighlighter({ themes: [soil], langs: ["tsx", "css", "cpp"] });
 
 export async function loadLesson(lesson: Lesson) {
   const dir = path.join(process.cwd(), "content", "lessons", lesson.slug);
@@ -31,7 +31,7 @@ export async function loadLesson(lesson: Lesson) {
     readFile(path.join(dir, "prompt.md"), "utf8"),
   ]);
   const source = code.replace(/\r\n/g, "\n").trimEnd();
-  const { tokens } = (await highlighter).codeToTokens(source, { lang: lesson.file.endsWith(".css") ? "css" : "tsx", theme: "soil" });
+  const { tokens } = (await highlighter).codeToTokens(source, { lang: lesson.file.endsWith(".css") ? "css" : lesson.file.endsWith(".cpp") ? "cpp" : "tsx", theme: "soil" });
   const lines: Line[] = tokens.map((l) => l.map((t) => ({ text: t.content, color: t.color ?? "#ece6dd" })));
 
   const raw = source.split("\n");

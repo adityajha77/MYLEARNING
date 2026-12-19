@@ -16,7 +16,6 @@ export function Footer() {
           <nav aria-label="Elsewhere">
             <ZipLink href="/timeline">Timeline</ZipLink>
             <a href="https://github.com/adityajha77">GitHub</a>
-            <a href="https://www.youtube.com/@adityakrjha22">YouTube</a>
             <a href="https://x.com/aditya__jha7">X</a>
           </nav>
         </div>

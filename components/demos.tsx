@@ -1,6 +1,7 @@
 "use client";
 
 import type { ComponentType } from "react";
+import { CatalanDemo, CatalanMini } from "@/content/lessons/catalan/demo";
 import { BrutalDemo, BrutalMini } from "@/content/lessons/neobrutalism/demo";
 import { GlassDemo, GlassMini } from "@/content/lessons/glass/demo";
 import { ScribbleDemo, ScribbleMini } from "@/content/lessons/page-scribble/demo";
@@ -16,5 +17,6 @@ export type MiniProps = {
 export const DEMOS: Record<string, { Demo: ComponentType; Mini: ComponentType<MiniProps> }> = {
   "page-scribble": { Demo: ScribbleDemo, Mini: ScribbleMini },
   neobrutalism: { Demo: BrutalDemo, Mini: BrutalMini },
+  catalan: { Demo: CatalanDemo, Mini: CatalanMini },
   glass: { Demo: GlassDemo, Mini: GlassMini },
 };
