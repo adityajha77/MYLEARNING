@@ -1,7 +1,7 @@
 "use client";
 
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { LESSONS, NEXT } from "@/content/lessons";
 import { dayOf, monthGrid, monthKey, monthName, shortDate } from "@/lib/dates";
 import { Gardener } from "./Gardener";
@@ -53,33 +53,49 @@ function Month({ id }: { id: string }) {
   );
 }
 
-/** The size of an element, kept up to date. */
-function useSize<T extends HTMLElement>() {
-  const ref = useRef<T>(null);
-  const [size, setSize] = useState({ w: 0, h: 0 });
-  useEffect(() => {
-    const el = ref.current!;
-    const ro = new ResizeObserver(() => setSize({ w: el.clientWidth, h: el.clientHeight }));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-  return [ref, size] as const;
+/** Position of `el` inside `root`, from layout offsets (transforms such as the page flip or a pop-in are ignored). */
+function offsetIn(el: HTMLElement, root: HTMLElement) {
+  let x = el.offsetWidth / 2;
+  let y = el.offsetHeight / 2;
+  for (let n: HTMLElement | null = el; n && n !== root; n = n.offsetParent as HTMLElement | null) {
+    x += n.offsetLeft;
+    y += n.offsetTop;
+  }
+  return [x, y] as const;
 }
 
 function Path({ id }: { id: string }) {
   const stops = STOPS.filter((s) => monthKey(s.date) === id);
   const n = stops.length;
-  const [box, { w, h }] = useSize<HTMLDivElement>();
-  // Drawn in real pixels, so the pencil line's grain and rubbed spots keep their size.
-  const y = (i: number) => (((i + 0.5) / n) * h).toFixed(1);
-  const x = (i: number) => (((i % 2 ? 22 : 10) / 100) * w).toFixed(1);
+  const box = useRef<HTMLDivElement>(null);
+  // The line runs through where each stop really is, read from the page, so it can
+  // never drift away from the dots when the month (and the page height) changes.
+  const [geo, setGeo] = useState<{ w: number; h: number; pts: (readonly [number, number])[] }>({ w: 0, h: 0, pts: [] });
+  useLayoutEffect(() => {
+    const el = box.current!;
+    const read = () => {
+      const pts = [...el.querySelectorAll<HTMLElement>(":scope > ol > li > .stop")].map((s) => {
+        const [x, y] = offsetIn(s, el);
+        // The man stands on his stop: aim for his feet, not the middle of the drawing.
+        return s.querySelector(".stop-man") ? ([x, y + s.offsetHeight * 0.32] as const) : ([x, y] as const);
+      });
+      setGeo({ w: el.clientWidth, h: el.clientHeight, pts });
+    };
+    read();
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [id]);
+  const { w, h, pts } = geo;
   const route = (to: number, tail: boolean) => {
-    let d = `M${x(0)} 0 L${x(0)} ${y(0)}`;
+    if (pts.length !== n) return "";
+    const p = (i: number) => `${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)}`;
+    let d = `M${pts[0][0].toFixed(1)} 0 L${p(0)}`;
     for (let i = 1; i <= to; i++) {
-      const m = ((Number(y(i - 1)) + Number(y(i))) / 2).toFixed(1);
-      d += ` C${x(i - 1)} ${m} ${x(i)} ${m} ${x(i)} ${y(i)}`;
+      const m = ((pts[i - 1][1] + pts[i][1]) / 2).toFixed(1);
+      d += ` C${pts[i - 1][0].toFixed(1)} ${m} ${pts[i][0].toFixed(1)} ${m} ${p(i)}`;
     }
-    return tail ? d + ` L${x(to)} ${h}` : d;
+    return tail ? d + ` L${pts[to][0].toFixed(1)} ${h}` : d;
   };
   const d = route(n - 1, true);
   // Pencil up to the newest lesson, dots after it. A month that is all past is pencil all the way.
@@ -90,8 +106,8 @@ function Path({ id }: { id: string }) {
   return (
     <div className="sheet sheet-right">
       <div ref={box} className="path">
-        {w > 0 && (
-          <svg viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
+        {w > 0 && pts.length === n && (
+          <svg key={id} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
             <path d={d} />
             {drawn && <Graphite d={drawn} scaling />}
           </svg>

@@ -49,7 +49,7 @@ export function SidePage({ side }: { side: Side }) {
         })}
         <ManScene side={side} />
       </main>
-      <Footer grass />
+      <Footer />
     </>
   );
 }

@@ -13,7 +13,7 @@ export default function Page() {
         </header>
         <Planner />
       </main>
-      <Footer grass />
+      <Footer />
     </>
   );
 }

@@ -9,7 +9,7 @@ export default function NotFound() {
         <p>The address may be mistyped, or the lesson has moved.</p>
         <ZipLink href="/timeline" className="btn btn-ink">See every lesson</ZipLink>
       </main>
-      <Footer grass />
+      <Footer />
     </>
   );
 }

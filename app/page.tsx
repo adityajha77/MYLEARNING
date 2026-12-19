@@ -57,7 +57,7 @@ export default function Home() {
         </section>
         </div>
       </main>
-      <Footer grass />
+      <Footer />
     </>
   );
 }

@@ -820,3 +820,10 @@ body:has(.canopy) .top .icon-btn kbd { color: inherit; box-shadow: inset 0 0 0 1
 .sides li:last-child { border-bottom: 0; }
 [data-theme="dark"] .sides { background: rgb(18 18 18 / 0.55); }
 @media (max-width: 900px) { .sides { padding: 4px 16px; } }
+
+/* The grass runs along the very bottom of every page */
+.foot { padding-bottom: 0; }
+.foot > .grass-strip { margin-top: 28px; height: 72px; }
+.foot-me { color: var(--chalk); font-weight: 600; text-decoration: underline; text-decoration-color: var(--pencil); text-decoration-thickness: 2px; text-underline-offset: 4px; transition: color 150ms ease; }
+.foot-me:hover { color: var(--pencil); }
+.scene { margin-bottom: -10px; }
