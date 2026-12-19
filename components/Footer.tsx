@@ -9,12 +9,7 @@ export function Footer({ grass }: { grass?: boolean }) {
       {grass && <GrassStrip />}
       <footer className="soil foot">
         <div className="wrap foot-mark" aria-hidden="true">
-          <span className="log">
-            <span className="log-bark" />
-            <span className="foot-word">MyLearning</span>
-            <span className="log-end" />
-            <span className="log-sprout"><i /><i /></span>
-          </span>
+          <span className="foot-word">MyLearning</span>
           <FootMan />
         </div>
         <div className="wrap foot-row">
