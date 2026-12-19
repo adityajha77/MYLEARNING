@@ -27,7 +27,11 @@ export function PencilLine({ children }: { children: React.ReactNode }) {
     const measure = () => {
       const r = el.getBoundingClientRect();
       const a = first.getBoundingClientRect();
+      // Measure him where he stands, not where the walk has moved him to.
+      const moved = man.style.transform;
+      man.style.transform = "";
       const m = man.getBoundingClientRect();
+      man.style.transform = moved;
       from = a.left + a.width / 2 - r.left;
       stops = [...el.querySelectorAll<HTMLElement>(".trail-dot")].map((d) => {
         const b = d.getBoundingClientRect();
@@ -90,6 +94,7 @@ export function PencilLine({ children }: { children: React.ReactNode }) {
       if (!e.isIntersecting) return;
       io.disconnect();
       measure();
+      man.style.transform = `translateX(${from - to}px)`;
       raf = requestAnimationFrame(frame);
     }, { threshold: 0.5 });
     io.observe(el);
