@@ -2,7 +2,9 @@
 
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
 import { useLayoutEffect, useRef, useState } from "react";
+import { CATEGORIES } from "@/content/categories";
 import { LESSONS, NEXT } from "@/content/lessons";
+import type { Side } from "@/content/lessons/types";
 import { dayOf, monthGrid, monthKey, monthName, shortDate } from "@/lib/dates";
 import { Gardener } from "./Gardener";
 import { Graphite } from "./Graphite";
@@ -12,9 +14,9 @@ import { ZipLink } from "./Zip";
 // An open ring planner. The left page is a month, the right page is the trail of
 // posts through it. The gardener stands on the newest one.
 
-type Stop = { date: string; title: string; slug?: string };
+type Stop = { date: string; title: string; side: Side; slug?: string };
 
-const STOPS: Stop[] = [...[...LESSONS].reverse().map((l) => ({ date: l.date, title: l.title, slug: l.slug })), ...NEXT.map((n) => ({ date: n.date, title: n.title }))];
+const STOPS: Stop[] = [...[...LESSONS].reverse().map((l) => ({ date: l.date, title: l.title, side: l.side, slug: l.slug })), ...NEXT.map((n) => ({ date: n.date, title: n.title, side: n.side }))];
 const MONTHS = [...new Set(STOPS.map((s) => monthKey(s.date)))].sort();
 const NEWEST = LESSONS[0].slug;
 const SOON = NEXT[0]?.title;
@@ -64,6 +66,12 @@ function offsetIn(el: HTMLElement, root: HTMLElement) {
   return [x, y] as const;
 }
 
+/** The subject as a small button to its page, in the subject's colour. */
+function Subject({ side }: { side: Side }) {
+  const c = CATEGORIES.find((x) => x.side === side)!;
+  return <ZipLink href={c.href} className="stop-side" style={{ background: c.colour }}>{side}</ZipLink>;
+}
+
 function Path({ id }: { id: string }) {
   const stops = STOPS.filter((s) => monthKey(s.date) === id);
   const n = stops.length;
@@ -82,6 +90,10 @@ function Path({ id }: { id: string }) {
       setGeo({ w: el.clientWidth, h: el.clientHeight, pts });
     };
     read();
+    // A busy month scrolls: open it at the newest post, or at the top.
+    const scroller = el.parentElement!;
+    const man = el.querySelector<HTMLElement>('li[data-state="newest"]');
+    scroller.scrollTop = man ? Math.max(0, man.offsetTop - scroller.clientHeight / 3) : 0;
     const ro = new ResizeObserver(read);
     ro.observe(el);
     return () => ro.disconnect();
@@ -105,6 +117,8 @@ function Path({ id }: { id: string }) {
   const drawn = upTo < 0 ? "" : upTo >= n ? route(n - 1, true) : route(upTo, false);
   return (
     <div className="sheet sheet-right">
+      {/* The page keeps its size. A busy month scrolls inside it. */}
+      <div className="path-scroll">
       <div ref={box} className="path">
         {w > 0 && pts.length === n && (
           <svg key={id} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
@@ -121,6 +135,7 @@ function Path({ id }: { id: string }) {
                 <span className="stop-text">
                   <small>
                     {shortDate(s.date)}
+                    <Subject side={s.side} />
                     {newest && <b className="flag">Recent</b>}
                     {s.title === SOON && <b className="flag flag-next">Coming soon</b>}
                   </small>
@@ -130,6 +145,7 @@ function Path({ id }: { id: string }) {
             );
           })}
         </ol>
+      </div>
       </div>
     </div>
   );

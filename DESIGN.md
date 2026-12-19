@@ -76,3 +76,4 @@ Search: header button, Ctrl K or `/`. It lists lessons, planned topics, shelves 
 - Home: each of the newest lesson cards carries tags: Newest (solid yellow) or New (within a week of the newest), its subject with its colour dot, and its date.
 - DSA lesson: memset for DP tables (`content/lessons/memset`). DevOps lesson: from localhost to a domain name (`content/lessons/domain`), in the order you do it: VM, apps, nginx, DNS, certbot, pm2 last, on a new Hosting shelf. The code panel highlights `.sh` files.
 - `AGENTS.md` is the rules file for any AI. `CLAUDE.md`, `GEMINI.md`, `.cursorrules` and `.github/copilot-instructions.md` point to it.
+- Timeline: the right page always matches the left page in size. Each stop shows its date, its subject as a coloured button to that subject page, and its title. A busy month scrolls inside the page and opens at the newest post.
