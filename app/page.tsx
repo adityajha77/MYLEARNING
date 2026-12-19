@@ -9,6 +9,8 @@ import { ZipLink } from "@/components/Zip";
 import { LESSONS, NEXT } from "@/content/lessons";
 import { longDate } from "@/lib/dates";
 
+const daysApart = (a: string, b: string) => Math.abs(Date.parse(b) - Date.parse(a)) / 86_400_000;
+
 export default function Home() {
   const fresh = LESSONS.slice(0, 3);
   const next = NEXT[0];
@@ -29,13 +31,13 @@ export default function Home() {
 
         <section id="lessons" className="soil under" aria-label="Newest lessons">
           <div className="wrap under-grid">
-            {fresh.map((l) => (
+            {fresh.map((l, i) => (
               <div key={l.slug}>
                 <svg className="root" viewBox="0 0 120 120" aria-hidden="true">
                   <path d="M60 0c-6 22 8 34 2 56s-8 34 0 64" />
                   <path d="M62 40c14 8 18 22 34 26M61 62c-14 6-16 20-34 24M58 84c10 6 12 16 22 20" />
                 </svg>
-                <LessonCard lesson={l} level={2} />
+                <LessonCard lesson={l} level={2} fresh={i === 0 ? "Newest" : daysApart(l.date, fresh[0].date) <= 7 ? "New" : null} />
               </div>
             ))}
           </div>
