@@ -26,6 +26,7 @@ export function Meadow({ plants, sprouts }: { plants: Plant[]; sprouts: number }
   // Two quick taps: he gets on his pencil, flies off, and comes back a few seconds later.
   const away = useRef(false);
   const taps = useRef<number[]>([]);
+  const hopWait = useRef(0);
   const scrawl = useRef<HTMLSpanElement>(null);
   const crumbs = useRef<HTMLSpanElement>(null);
 
@@ -323,7 +324,7 @@ export function Meadow({ plants, sprouts }: { plants: Plant[]; sprouts: number }
         spot.style.opacity = String(Math.min(1, fly * 6));
         if (fly === 0) {
           leaving = false;
-          gone = 3 + Math.random() * 2;
+          gone = 4 + Math.random();
           spot.style.visibility = "hidden";
         }
         return;
@@ -494,12 +495,14 @@ export function Meadow({ plants, sprouts }: { plants: Plant[]; sprouts: number }
       </div>
       <span ref={scrawl} className="scrawl" aria-hidden="true" />
       <button ref={walker} type="button" className="walker" style={{ visibility: "hidden" }} data-gardener aria-label="Make the gardener jump. Tap twice and he flies off" onClick={() => {
+          // Wait a moment before jumping: a jump moves him, and a second tap would miss.
           const now = performance.now();
-          taps.current = [...taps.current.filter((t) => now - t < 900), now];
+          taps.current = [...taps.current.filter((t) => now - t < 700), now];
+          clearTimeout(hopWait.current);
           if (taps.current.length >= 2) {
             taps.current = [];
             away.current = true;
-          } else hop.current = true;
+          } else hopWait.current = window.setTimeout(() => (hop.current = true), 280);
         }}>
         <Gardener ref={body} pose="ride" />
         <span className="zzz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>
