@@ -1,0 +1,50 @@
+/* Event loop simulation, in the reading section of the scaling lesson. */
+.ev-wrap { grid-column: 1 / -1; margin-top: 20px; }
+.stage.ev.ev { height: auto; container-type: inline-size; }
+.ev { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; padding: clamp(16px, 2.6vw, 32px); background: #f6efe9; color: #15201b; }
+.ev-side, .ev-map { display: grid; align-content: start; gap: 12px; }
+.ev h3 { font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+.ev ul, .ev ol { list-style: none; }
+.ev-code { display: grid; gap: 2px; padding: 12px; border-radius: 12px; background: #1b1613; color: #ece6dd; }
+.ev-code li { padding: 6px 10px; border-radius: 6px; font: 400 14px/1.5 var(--font-mono), monospace; font-variant-ligatures: none; overflow-wrap: anywhere; transition: background-color 180ms ease, color 180ms ease; }
+.ev-code li[data-on] { background: #f7c325; color: #15201b; }
+.ev-out { min-height: 156px; padding: 12px 16px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px rgb(21 32 27 / 0.14); }
+.ev-out ul { margin-top: 6px; font: 400 15px/26px var(--font-mono), monospace; }
+
+.ev-map { grid-template-columns: 1fr 1fr; }
+.ev-box { min-height: 178px; padding: 12px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px rgb(21 32 27 / 0.14); }
+.ev-box small { display: block; font-size: 14px; line-height: 1.35; color: #53605a; }
+.ev-box ul { display: grid; gap: 6px; margin-top: 10px; }
+.ev-box[data-kind="stack"] { display: flex; flex-direction: column; }
+/* A stack fills from the bottom, and the top one runs. */
+.ev-box[data-kind="stack"] ul { display: flex; flex-direction: column-reverse; margin-top: auto; padding-top: 10px; }
+.ev-box li { padding: 7px 10px; border-radius: 8px; background: #f3ded3; font: 500 14px/1.35 var(--font-mono), monospace; font-variant-ligatures: none; overflow-wrap: anywhere; animation: ev-in 360ms var(--spring) both; }
+.ev-box[data-kind="stack"] li:last-child { background: #9a3f1b; color: #fff; }
+.ev-loop, .ev-box[data-kind="queue"] { grid-column: 1 / -1; }
+.ev-box[data-kind="queue"] { min-height: 112px; }
+.ev-box[data-kind="queue"] ul { display: flex; flex-wrap: wrap; }
+.stage .ev-loop { max-width: none; margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; padding: 8px 14px; border-radius: 10px; background: rgb(21 32 27 / 0.07); font-size: 15px; line-height: 1.5; transition: background-color 180ms ease; }
+.ev-loop b { font-weight: 600; }
+.stage .ev-loop[data-go] { background: #f7c325; }
+.ev-out li { animation: ev-in 360ms var(--spring) both; }
+@keyframes ev-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* Two lines are always kept free, so the buttons stay under the pointer. */
+.read-part .ev-say { max-width: 46em; min-height: 3em; margin-top: 20px; }
+.ev-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.ev-next, .ev-quiet { min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; font: 600 15px var(--font-sans); cursor: pointer; }
+.ev-next { min-width: 108px; background: var(--ink); color: var(--sky); }
+.ev-quiet { background: transparent; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.ev-quiet:disabled { color: var(--muted); text-decoration: none; cursor: default; }
+:is(.ev-next, .ev-quiet:not(:disabled)):active { translate: 0 1px; }
+:is(.ev-next, .ev-quiet):focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.ev-count { margin-left: auto; color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) {
+  .ev { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px; }
+  .ev-code li { padding: 4px 8px; font-size: 13px; }
+  .ev-out { min-height: 0; padding: 10px 14px; }
+  .ev-out ul { display: flex; flex-wrap: wrap; gap: 0 14px; min-height: 26px; margin-top: 2px; }
+  .ev-box li { font-size: 13px; padding: 6px 8px; }
+  .read-part .ev-say { min-height: 6em; }
+}
+@media (prefers-reduced-motion: reduce) { .ev-box li, .ev-out li { animation: none; } }

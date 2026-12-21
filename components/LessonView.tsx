@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Lesson, Theory } from "@/content/lessons/types";
 import type { Line, Range } from "@/lib/source";
 import { CodePanel } from "./CodePanel";
-import { DEMOS } from "./demos";
+import { DEMOS, SHOWS } from "./demos";
 import { GrassStrip } from "./GrassStrip";
 import { PlayIcon } from "./Icons";
 import { ZipLink } from "./Zip";
@@ -17,7 +17,9 @@ const READ = 2900; // ms each step stays up while the steps play themselves
 function Reading({ parts }: { parts: Theory[] }) {
   return (
     <div className="wrap read">
-      {parts.map((p) => (
+      {parts.map((p) => {
+        const Show = p.show ? SHOWS[p.show] : undefined;
+        return (
         <section key={p.title} className="read-part">
           <h2>{p.title}</h2>
           <div>
@@ -37,8 +39,10 @@ function Reading({ parts }: { parts: Theory[] }) {
               </table>
             )}
           </div>
+          {Show && <Show />}
         </section>
-      ))}
+        );
+      })}
     </div>
   );
 }

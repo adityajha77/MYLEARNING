@@ -22,6 +22,7 @@ export const lesson: Lesson = {
       text: [
         "Your app is slow because too many people are using it. Vertical scaling means moving it to a bigger machine: more CPU cores, more memory. Horizontal scaling means adding more machines and sharing the visitors between them.",
         "Vertical is the simpler one. There is still one server, one address and nothing to coordinate. But there is a largest machine you can buy, and if it goes down, everything goes down. It also hides a trap: a bigger machine only helps if your program can use what you bought.",
+        "Buying more does not mean running better. Say you move a Node app from 4 cores and 4 GB of RAM to 32 cores and 64 GB. The bill grows a lot, but your JavaScript still runs on one thread. It keeps about one core busy while most of the other 31 sit idle, so a heavy request takes about as long as before. The extra RAM only helps if you were running out of it.",
       ],
     },
     {
@@ -79,6 +80,15 @@ export const lesson: Lesson = {
         "Workers share nothing. If a visitor logs in through worker 1 and the session is in its memory, worker 2 has never heard of them. Keep sessions, caches and counters in Redis or a database. Each worker also needs its own memory, so eight workers need roughly eight times as much.",
         "When the biggest sensible machine is full, or you cannot afford for one machine to fail, go horizontal: several servers behind a load balancer. An app that already runs well as a cluster is most of the way there, because its workers never relied on shared memory.",
       ],
+    },
+    {
+      title: "If JavaScript has one thread, how does it do async work?",
+      text: [
+        "It runs one thing at a time, but it does not do the waiting itself. Sync code runs straight away on the call stack, and everything else waits for it. Async work, such as a timer or a network request, is handed to the browser or to Node. They wait in the background while your one thread carries on.",
+        "When the wait is over, your callback joins a queue. The event loop has one job: when the call stack is empty, take the next callback and run it. Promise callbacks have a queue of their own, which is always emptied first.",
+        "So async does not make your code run in parallel. It stops your code from standing still.",
+      ],
+      show: "event-loop",
     },
   ],
   steps: [

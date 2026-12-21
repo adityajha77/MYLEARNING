@@ -37,7 +37,7 @@ Commands:
 2. Each step in `lesson.ts` finds its lines by text (`from`, `to`, `key`). The text must appear in the technique file, or the build fails on purpose.
 3. Import the lesson in `content/lessons/index.ts`, the demo in `components/demos.tsx`, and add a cover in `components/Covers.tsx`.
 4. The card, shelf, timeline stop and meadow plant follow automatically.
-5. For a topic that needs explaining more than code, fill `theory` in `lesson.ts`: titled parts with short paragraphs and an optional table. Keep the code file small.
+5. For a topic that needs explaining more than code, fill `theory` in `lesson.ts`: titled parts with short paragraphs an optional table, and an optional simulation (`show`, registered in `SHOWS` in `components/demos.tsx`). Keep the code file small.
 6. Code must be correct and runnable. State limits (time cost, overflow, which inputs break it). `prompt.md` must work when pasted into a fresh AI chat.
 
 ## Design rules (from the owner's design taste notes)

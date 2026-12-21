@@ -78,3 +78,4 @@ Search: header button, Ctrl K or `/`. It lists lessons, planned topics, shelves 
 - `AGENTS.md` is the rules file for any AI. `CLAUDE.md`, `GEMINI.md`, `.cursorrules` and `.github/copilot-instructions.md` point to it.
 - Timeline: the right page always matches the left page in size. Each stop shows its date, its subject as a coloured button to that subject page, and its title. A busy month scrolls inside the page and opens at the newest post.
 - Lessons can have a reading section (`theory` in `lesson.ts`), between the demo and the steps: heading left, short paragraphs right, optional table that stacks on phones. First used by the DevOps lesson on threads and Node clusters (`content/lessons/scaling`, Scaling shelf). Its demo is a stated model, not a benchmark.
+- A reading part can end with a simulation the reader steps through. The first is the event loop in the scaling lesson: it never plays by itself, and its boxes keep their size so the buttons do not move.

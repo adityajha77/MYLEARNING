@@ -15,6 +15,8 @@ export type Theory = {
   title: string;
   text: string[];
   table?: { caption: string; head: string[]; rows: string[][] };
+  /** A simulation to show under the text, registered as SHOWS in components/demos.tsx. */
+  show?: string;
 };
 
 export type Lesson = {

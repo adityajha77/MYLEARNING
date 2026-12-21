@@ -14,7 +14,7 @@ Part 2. Core, process, thread
 What each one is, what memory they share, what a context switch is, and what the operating system scheduler does. Then the difference between concurrency and parallelism.
 
 Part 3. Node.js
-The event loop step by step, using one request that queries a database. What runs on the main thread, what the libuv thread pool does (4 threads by default) and what it does not do. Then show why one CPU-heavy request makes every other request wait.
+Sync and async code: the call stack, the background, the task queue and the microtask queue, traced through a short example that mixes console.log, setTimeout, a promise and fetch. Ask me to predict the output before you show it. Then the event loop step by step, using one request that queries a database. What runs on the main thread, what the libuv thread pool does (4 threads by default) and what it does not do. Then show why one CPU-heavy request makes every other request wait.
 
 Part 4. Go and Rust
 Goroutines, the Go scheduler and GOMAXPROCS. Rust OS threads, async tasks on Tokio, and how ownership with Send and Sync stops data races at compile time. Say clearly that a data race and a race condition are different things, and which one Rust prevents. Compare Node, Go and Rust in one table, and say when Node is still the right choice.
