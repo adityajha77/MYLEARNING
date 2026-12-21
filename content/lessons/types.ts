@@ -10,6 +10,13 @@ export type Step = {
   key: string;
 };
 
+/** One part of the reading section. */
+export type Theory = {
+  title: string;
+  text: string[];
+  table?: { caption: string; head: string[]; rows: string[][] };
+};
+
 export type Lesson = {
   slug: string;
   /** Short name on the plant's tag. */
@@ -24,6 +31,8 @@ export type Lesson = {
   bloom: BloomKind;
   file: string;
   source: { before: string; label: string; href: string; after: string };
+  /** For topics that need explaining more than code. Shown between the demo and the steps. */
+  theory?: Theory[];
   steps: Step[];
   takeaways: { title: string; text: string }[];
 };

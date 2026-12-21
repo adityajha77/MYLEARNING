@@ -867,3 +867,27 @@ body:has(.canopy) .top .icon-btn kbd { color: inherit; box-shadow: inset 0 0 0 1
   .stop-man { width: 96px; left: -48px; }
 }
 .path { padding-bottom: 24px; }
+
+/* Lessons that explain more than they code: a heading beside plain paragraphs */
+.read { padding-block: clamp(48px, 6vw, 96px) 24px; }
+.read-part { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 12px 48px; }
+.read-part + .read-part { margin-top: clamp(48px, 5vw, 64px); }
+.read-part h2 { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.12; letter-spacing: -0.03em; text-wrap: balance; }
+.read-part p { max-width: 38em; font-size: 18px; line-height: 1.5; text-wrap: pretty; }
+.read-part p + p { margin-top: 16px; }
+.read-table { width: 100%; margin-top: 32px; border-collapse: collapse; font-size: 16px; line-height: 1.4; text-align: left; }
+.read-table caption { padding-bottom: 8px; text-align: left; font-weight: 600; }
+.read-table :is(th, td) { padding: 12px 16px 12px 0; vertical-align: top; border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); }
+.read-table thead th { font-weight: 500; color: var(--muted); }
+.read-table tbody th { font-weight: 600; white-space: nowrap; }
+.read-table small { display: none; }
+.read-note { margin-top: 20px; max-width: 46em; color: var(--muted); font-size: 15px; }
+@media (max-width: 860px) {
+  .read-part { grid-template-columns: minmax(0, 1fr); }
+  .read-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .read-table :is(tbody, tr, th, td, caption) { display: block; }
+  .read-table tr { padding-block: 16px; border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); }
+  .read-table :is(tbody th, td) { padding: 0; border: 0; }
+  .read-table td { margin-top: 8px; }
+  .read-table small { display: block; color: var(--muted); font-size: 14px; }
+}

@@ -25,7 +25,7 @@ Commands:
 
 ## Where things are
 - `DESIGN.md`: the design system and every past design decision. **Read it before any UI, copy or lesson change**, and add a line to it when you make a new decision.
-- `content/lessons/<slug>/`: one folder per lesson: the technique file (`.css`, `.tsx`, `.cpp` or `.sh`), `demo.tsx` (a big `XDemo` and a small `XMini` that follows the steps), `demo.css`, `lesson.ts` and `prompt.md`.
+- `content/lessons/<slug>/`: one folder per lesson: the technique file (`.css`, `.tsx`, `.mjs`, `.cpp` or `.sh`), `demo.tsx` (a big `XDemo` and a small `XMini` that follows the steps), `demo.css`, `lesson.ts` and `prompt.md`.
 - `content/lessons/index.ts`: published lessons, newest first, and planned lessons with dates. `content/shelves.ts`: shelves per subject. `content/categories.ts`: the six subjects.
 - `components/demos.tsx`: register each lesson's demo here. `components/Covers.tsx`: each lesson's card picture.
 - `lib/source.ts`: reads and colours the lesson's code. Add a language there when a lesson uses a new file type.
@@ -37,7 +37,8 @@ Commands:
 2. Each step in `lesson.ts` finds its lines by text (`from`, `to`, `key`). The text must appear in the technique file, or the build fails on purpose.
 3. Import the lesson in `content/lessons/index.ts`, the demo in `components/demos.tsx`, and add a cover in `components/Covers.tsx`.
 4. The card, shelf, timeline stop and meadow plant follow automatically.
-5. Code must be correct and runnable. State limits (time cost, overflow, which inputs break it). `prompt.md` must work when pasted into a fresh AI chat.
+5. For a topic that needs explaining more than code, fill `theory` in `lesson.ts`: titled parts with short paragraphs and an optional table. Keep the code file small.
+6. Code must be correct and runnable. State limits (time cost, overflow, which inputs break it). `prompt.md` must work when pasted into a fresh AI chat.
 
 ## Design rules (from the owner's design taste notes)
 These are strict. The exceptions the owner asked for are listed in `DESIGN.md`.

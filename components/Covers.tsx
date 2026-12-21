@@ -150,7 +150,24 @@ function Domain() {
   );
 }
 
-const ART: Record<string, () => React.ReactElement> = { neobrutalism: Brutal, glass: Glass, "page-scribble": Scribble, catalan: Catalan, memset: Memset, domain: Domain };
+function Scaling() {
+  return (
+    <svg viewBox="0 0 320 180" aria-hidden="true">
+      <rect width="320" height="180" fill="#F3DED3" />
+      <path d="M160 58V76M61 94V76H259V94M127 94V76M193 94V76" fill="none" {...INK} />
+      <rect x="106" y="26" width="108" height="34" rx="10" fill="#F7C325" {...INK} />
+      <text x="160" y="48" textAnchor="middle" fontWeight="700" fontSize="15" fill="#15201B">primary</text>
+      {[0, 1, 2, 3].map((i) => (
+        <g key={i} className="ct-num" style={{ animationDelay: `${0.2 + i * 0.15}s` }}>
+          <rect x={34 + i * 66} y="94" width="54" height="54" rx="10" fill="#9A3F1B" {...INK} />
+          <text x={61 + i * 66} y="127" textAnchor="middle" fontWeight="700" fontSize="18" fill="#fff">{i + 1}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+const ART: Record<string, () => React.ReactElement> = { neobrutalism: Brutal, glass: Glass, "page-scribble": Scribble, catalan: Catalan, memset: Memset, domain: Domain, scaling: Scaling };
 
 export function Cover({ slug }: { slug: string }) {
   const ref = useRef<HTMLDivElement>(null);

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Lesson } from "@/content/lessons/types";
+import type { Lesson, Theory } from "@/content/lessons/types";
 import type { Line, Range } from "@/lib/source";
 import { CodePanel } from "./CodePanel";
 import { DEMOS } from "./demos";
@@ -12,6 +12,36 @@ import { ZipLink } from "./Zip";
 type Props = { lesson: Lesson; lines: Line[]; ranges: Range[]; source: string; prompt: string };
 
 const READ = 2900; // ms each step stays up while the steps play themselves
+
+/** The reading section: a heading on the left, plain paragraphs on the right. */
+function Reading({ parts }: { parts: Theory[] }) {
+  return (
+    <div className="wrap read">
+      {parts.map((p) => (
+        <section key={p.title} className="read-part">
+          <h2>{p.title}</h2>
+          <div>
+            {p.text.map((t) => <p key={t}>{t}</p>)}
+            {p.table && (
+              <table className="read-table">
+                <caption>{p.table.caption}</caption>
+                <thead><tr>{p.table.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
+                <tbody>
+                  {p.table.rows.map(([name, ...cells]) => (
+                    <tr key={name}>
+                      <th scope="row">{name}</th>
+                      {cells.map((c, i) => <td key={i}><small aria-hidden="true">{p.table!.head[i + 1]}</small>{c}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
 
 export function LessonView({ lesson, lines, ranges, source, prompt }: Props) {
   const { Demo, Mini } = DEMOS[lesson.slug];
@@ -63,6 +93,7 @@ export function LessonView({ lesson, lines, ranges, source, prompt }: Props) {
   return (
     <>
       <section className="wrap demo" aria-label="Live demo"><Demo /></section>
+      {lesson.theory && <Reading parts={lesson.theory} />}
       <GrassStrip />
 
       <section className="soil dig-site" aria-labelledby="how">
